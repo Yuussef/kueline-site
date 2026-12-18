@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kueline, l'assistant qui vous souffle quoi répondre en réunion</title>
+<meta name="description" content="Kueline écoute votre réunion Teams, Meet ou Zoom sur votre PC Windows et écrit la réponse à la question posée. 3 minutes gratuites, puis 10 € par mois pour 10 h d'écoute.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' https://*.googleusercontent.com; style-src 'self'; script-src 'self'; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://yuussef.github.io/kueline-site/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kueline : la réponse s'écrit sous vos yeux">
+<meta property="og:description" content="L'assistant de réunion pour les développeurs. 3 minutes gratuites, puis 10 € par mois pour 10 h d'écoute.">
+<meta property="og:image" content="https://yuussef.github.io/kueline-site/partage.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="sauter" href="#contenu">Aller au contenu</a>
+<header class="haut">
+  <div class="large barre">
+    <a class="marque" href="./"><img src="logo.svg" alt="" width="30" height="30">Kueline</a>
+    <nav aria-label="Sections">
+      <a href="#fonctions">Fonctions</a>
+      <a href="#confidentialite">Confidentialité</a>
+      <a href="#prix" class="payant">Prix</a><a href="#beta" class="beta-seul">Bêta gratuite</a>
+      <a href="#questions">Questions</a>
+    </nav>
+    <div class="actions">
+      <button id="compteHaut" type="button" class="lien" hidden>Se connecter</button>
+      <div id="menuCompte" class="hote-menu"></div>
+      <a class="bouton principal petit telecharger" href="#telecharger">Télécharger</a>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+  <section class="accroche large">
+    <h1>On vous pose une question. La réponse s'écrit sous vos yeux.</h1>
+    <p class="chapeau">Entretien technique, revue de code, stand-up&nbsp;: Kueline écoute la réunion sur votre PC et vous écrit la réponse d'un développeur senior.</p>
+    <div class="boutons">
+      <a class="bouton principal telecharger" href="#telecharger"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10"/></svg>Télécharger pour Windows</a>
+      <a class="bouton payant" href="#prix">Voir le prix</a>
+    </div>
+    <p class="note payant">3 minutes d'écoute gratuites, sans carte bancaire. Windows 10 ou 11.</p>
+    <p class="note beta-seul">Gratuit pendant la bêta, sans carte bancaire. Windows 10 ou 11.</p>
+    <p id="message" role="status" hidden></p>
+  </section>
+
+  <div class="niche">
+    <p class="discret">Démonstration : une question arrive, par exemple « C'est quoi un record en Java ? », et la réponse s'écrit dans la fenêtre de Kueline : d'abord la phrase à dire, en grand, puis trois points clés.</p>
+    <div class="demo" data-etat="ecoute" aria-hidden="true">
+      <div class="demo-barre">
+        <img src="logo.svg" alt="" width="26" height="26">
+        <span class="demo-point"></span><span class="demo-etat">À l'écoute</span>
+        <span class="demo-repondre">Répondre <kbd>F9</kbd></span>
+      </div>
+      <div class="demo-corps">
+        <div class="demo-eux">
+          <p class="demo-qui">Eux demandent</p>
+          <p class="demo-question"></p>
+          <p class="demo-phrase"></p>
+          <ol class="demo-points"></ol>
+          <div class="demo-puces" hidden><span>Plus de détails</span><span>Expert</span><span>Exemple de code</span><span>Plus simple</span></div>
+        </div>
+        <div class="demo-moi">
+          <p class="demo-qui moi">Moi, je dis</p>
+          <p>Parlez&nbsp;: la suite à dire s'affichera ici.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="avec large">Marche avec tout ce que vous entendez sur votre PC : Microsoft Teams, Google Meet, Zoom, Slack, Discord.</p>
+
+  <section class="large fonctions" id="fonctions" aria-labelledby="titreFonctions">
+    <h2 id="titreFonctions">Fait pour répondre pendant que vous parlez</h2>
+
+    <div class="fonction">
+      <div>
+        <h3>La phrase à dire, en premier</h3>
+        <p>La réponse commence par une phrase que vous pouvez dire telle quelle, en grand. Les détails suivent : les points clés, un exemple concret et le piège à éviter.</p>
+        <p>Les réponses suivent le fil de la réunion : après « Java », une question sur les virtual threads parle des virtual threads de Java.</p>
+      </div>
+      <img src="app.webp" width="1075" height="675" loading="lazy" alt="Une réponse : la phrase à dire en grand, puis une liste numérotée de points clés.">
+    </div>
+
+    <div class="fonction">
+      <div>
+        <h3>Un clic pour aller plus loin</h3>
+        <p>Sous chaque réponse : plus de détails, une explication d'expert, un exemple de code ou une version plus simple. Sans retaper la question.</p>
+        <p>Le code s'affiche dans un bloc lisible, prêt à copier.</p>
+      </div>
+      <img src="code.webp" width="1075" height="675" loading="lazy" alt="Après un clic sur « Exemple de code », un bloc de code Java s'affiche sous la question.">
+    </div>
+
+    <div class="fonction">
+      <div>
+        <h3>Eux et vous, chacun sa réponse</h3>
+        <p>Kueline écoute aussi votre micro. Quand vous lancez un sujet, il prépare la suite de votre explication dans une seconde colonne, sans effacer la réponse aux autres.</p>
+        <p>Vous ne voulez pas qu'il vous écoute ? Un bouton coupe l'écoute de votre voix. Teams, lui, vous entend toujours.</p>
+      </div>
+      <img src="moi.webp" width="1075" height="675" loading="lazy" alt="Deux colonnes : la question des autres à gauche, repliée, et à droite la suite à dire sur Kafka.">
+    </div>
+
+    <ul class="petits">
+      <li><h3>Il a mal entendu ?</h3><p>Corrigez la question en la tapant. La réponse repart aussitôt.</p></li>
+      <li><h3>Un mot inconnu ?</h3><p>Sélectionnez-le dans la transcription : Kueline l'explique.</p></li>
+      <li><h3>Discret</h3><p>Une petite fenêtre au-dessus des autres, en blanc ou en sombre, qui se replie en barre.</p></li>
+      <li><h3>Raccourcis</h3><p>F9 pour répondre à la dernière question, Échap pour arrêter.</p></li>
+    </ul>
+  </section>
+
+  <section class="large confidentialite" id="confidentialite" aria-labelledby="titreConf">
+    <h2 id="titreConf">Le son ne quitte jamais votre PC</h2>
+    <ol class="trajet">
+      <li class="chez-vous">
+        <h3>Votre PC</h3>
+        <p class="garde">Reste ici</p>
+        <p>Le son de la réunion, transcrit sur place. La transcription complète, effacée quand vous fermez Kueline.</p>
+      </li>
+      <li>
+        <h3>Notre serveur</h3>
+        <p class="garde">Ne garde rien</p>
+        <p>Reçoit seulement le texte des dernières phrases et la question, le temps de les passer à l'IA.</p>
+      </li>
+      <li>
+        <h3>L'IA</h3>
+        <p class="garde">Écrit la réponse</p>
+        <p>La réponse revient aussitôt sur votre écran. <a href="confidentialite.html">Tous les détails</a></p>
+      </li>
+    </ol>
+    <p class="note">Kueline transcrit aussi les autres : prévenez les participants que vous utilisez un assistant.</p>
+  </section>
+
+  <section class="large prix beta-seul" id="beta" aria-labelledby="titreBeta">
+    <h2 id="titreBeta">Gratuit pendant la bêta</h2>
+    <div class="offres">
+      <div class="offre forte">
+        <h3>Bêta</h3>
+        <p class="montant">Gratuit</p>
+        <ul><li>Du temps d'écoute offert à chaque compte</li><li>Toutes les fonctions</li><li>Le temps s'arrête en pause</li><li>Sans carte bancaire, rien n'est jamais débité</li></ul>
+        <a class="bouton principal telecharger" href="#telecharger">Télécharger</a>
+      </div>
+      <div class="offre">
+        <h3>Vos retours</h3>
+        <p class="gris-bloc">Kueline est en test. Un bug, une réponse ratée, une idée&nbsp;? Écrivez-nous : chaque message est lu.</p>
+        <a class="bouton contact" hidden>Écrire au support</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="large prix payant" id="prix" aria-labelledby="titrePrix">
+    <h2 id="titrePrix">Un prix simple</h2>
+    <div class="offres">
+      <div class="offre">
+        <h3>Essai</h3>
+        <p class="montant">Gratuit</p>
+        <ul><li>3 minutes d'écoute</li><li>Toutes les fonctions</li><li>Le temps s'arrête en pause</li><li>Sans carte bancaire</li></ul>
+        <a class="bouton telecharger" href="#telecharger">Télécharger</a>
+      </div>
+      <div class="offre forte">
+        <h3>Abonnement</h3>
+        <p class="montant"><span class="tarif">10&nbsp;€</span> <span>par mois</span></p>
+        <ul><li><span class="heures">10&nbsp;h</span> d'écoute par mois, remises à zéro à chaque date d'abonnement</li><li>Temps restant affiché dans l'app, alerte à 80&nbsp;%</li><li>Sans engagement</li><li>Résiliation en ligne, accès jusqu'à la fin du mois payé</li></ul>
+        <button id="abonnerPrix" type="button" class="principal">S'abonner</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="large questions" id="questions" aria-labelledby="titreQuestions">
+    <h2 id="titreQuestions">Questions</h2>
+    <details><summary>Comment ça s'installe ?</summary><p>Téléchargez Kueline.exe et lancez-le, rien d'autre à installer. Au premier lancement, Windows peut afficher « Windows a protégé votre ordinateur » car l'application n'est pas encore signée : cliquez sur « Informations complémentaires », puis « Exécuter quand même ». Connectez-vous ensuite avec Google dans l'application.</p></details>
+    <details><summary>Quel PC faut-il ?</summary><p>Windows 10 ou 11 et une connexion internet. Au premier lancement, Kueline télécharge son modèle de transcription. Il est plus rapide avec une carte graphique NVIDIA.</p></details>
+    <details><summary>Faut-il prévenir les participants ?</summary><p>Oui. Kueline transcrit ce que disent les autres : demandez leur accord, et respectez les règles de votre entreprise ou de l'examen que vous passez.</p></details>
+    <details><summary>Les réponses sont-elles toujours justes ?</summary><p>Non. Une IA peut se tromper ou mal entendre un mot. Relisez avant de parler, surtout pour un chiffre ou une décision.</p></details>
+    <details><summary>Ça marche en anglais ?</summary><p>Kueline est réglé pour les réunions en français. Les termes techniques en anglais (Kubernetes, Argo CD, Spring Boot…) sont bien compris.</p></details>
+    <details class="payant"><summary>Que se passe-t-il si j'utilise toutes mes heures ?</summary><p>L'application vous prévient quand 80&nbsp;% de vos heures du mois sont utilisées. À 100&nbsp;%, l'écoute s'arrête et l'application indique la date où vos heures reviennent : à chaque date anniversaire de votre abonnement. Seul le temps d'écoute compte, pas le nombre de réunions, et le temps en pause ne compte pas.</p></details>
+    <details class="beta-seul"><summary>Combien coûte Kueline ?</summary><p>Rien pendant la bêta. Si une offre payante arrive un jour, vous serez prévenu avant, et rien ne sera débité sans votre accord.</p></details>
+    <details class="beta-seul"><summary>J'ai utilisé tout mon temps offert, que faire ?</summary><p>Écrivez au support depuis l'application ou depuis « Mon compte » : nous pouvons vous offrir du temps en plus pendant la bêta.</p></details>
+    <details><summary>Comment supprimer mon compte ?</summary><p>Connectez-vous, cliquez sur votre photo en haut de la page, puis « Mon compte » et « Supprimer mon compte ». Votre compte et votre usage sont effacés tout de suite, et un abonnement en cours s'arrête.</p></details>
+    <details class="payant"><summary>Comment résilier ?</summary><p>Connectez-vous ici ou dans les réglages de l'application, puis « Gérer l'abonnement ». L'accès reste ouvert jusqu'à la fin du mois payé.</p></details>
+  </section>
+
+  <section class="final" id="telecharger" aria-labelledby="titreFinal">
+    <div class="large">
+      <h2 id="titreFinal">Essayez-le à votre prochaine réunion.</h2>
+      <p class="payant">3 minutes gratuites. Ensuite, <span class="tarif">10&nbsp;€</span> par mois pour <span class="heures">10&nbsp;h</span> d'écoute, sans engagement.</p>
+      <p class="beta-seul">Gratuit pendant la bêta, sans carte bancaire.</p>
+      <a class="bouton clair telecharger" id="lienExe" href="#telecharger"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10"/></svg>Télécharger Kueline.exe</a>
+      <p class="note">Windows 10 ou 11, environ 120 Mo.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="large pied">
+  <a class="marque" href="./"><img src="logo.svg" alt="" width="24" height="24">Kueline</a>
+  <nav aria-label="Informations"><a href="conditions.html">Conditions d'utilisation</a><a href="confidentialite.html">Confidentialité</a><a href="mentions.html">Mentions légales</a><a class="contact" hidden></a></nav>
+</footer>
+<script src="config.js"></script>
+<script src="contact.js"></script>
+<script src="session.js"></script>
+<script src="site.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

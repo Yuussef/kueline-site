@@ -1,0 +1,151 @@
+// Session Google (Supabase, PKCE) commune au site et à la page « Mon compte ». Aucun secret ici.
+"use strict";
+window.KS = (() => {
+  const C = window.SOUFFLEUR || {};
+  if (C.beta) document.documentElement.classList.add("beta"); // bêta gratuite : les prix et l'abonnement sont cachés
+  // la connexion revient toujours à la racine du site : c'est l'adresse autorisée chez Supabase
+  const RACINE = location.origin + location.pathname.replace(/[^/]*$/, "");
+  const lire = () => { try { return JSON.parse(localStorage.getItem("souffleur") || "null"); } catch { return null; } };
+  let session = lire();
+
+  // le profil (nom, photo) vient de Google, par Supabase ; seule une photo https de Google est gardée
+  const photoSure = (u) => (typeof u === "string" && /^https:\/\/[a-z0-9.-]+\.googleusercontent\.com\//i.test(u) ? u : "");
+  const profilDe = (u) => {
+    const m = u?.user_metadata || {};
+    return { nom: String(m.full_name || m.name || "").slice(0, 80), photo: photoSure(m.avatar_url || m.picture),
+      email: u?.email || "", depuis: u?.created_at || "" };
+  };
+  const garder = (s) => {
+    session = s && { acces: s.access_token, suite: s.refresh_token, fin: Date.now() + (s.expires_in - 60) * 1000,
+      profil: s.user ? profilDe(s.user) : session?.profil || null };
+    if (session) localStorage.setItem("souffleur", JSON.stringify(session)); else localStorage.removeItem("souffleur");
+  };
+  const b64 = (o) => btoa(String.fromCharCode(...o)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const jeton = (type, corps) => fetch(`${C.url}/auth/v1/token?grant_type=${type}`, {
+    method: "POST", headers: { apikey: C.cle, "Content-Type": "application/json" }, body: JSON.stringify(corps) });
+
+  async function connecter(apres) {
+    if (!C.url) return false;
+    const verif = b64(crypto.getRandomValues(new Uint8Array(48)));
+    sessionStorage.setItem("verif", verif);
+    if (apres) sessionStorage.setItem("apres", apres);
+    const defi = b64(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verif))));
+    location.href = `${C.url}/auth/v1/authorize?` + new URLSearchParams({
+      provider: "google", redirect_to: RACINE, code_challenge: defi, code_challenge_method: "s256", prompt: "select_account" });
+    return true;
+  }
+  // retour de Google : échange le code contre une session ; rend false si la connexion a échoué
+  async function terminer(q) {
+    const verif = sessionStorage.getItem("verif");
+    if (q.get("code") && verif) {
+      sessionStorage.removeItem("verif");
+      const r = await jeton("pkce", { auth_code: q.get("code"), code_verifier: verif }).catch(() => null);
+      if (r?.ok) { garder(await r.json()); return true; }
+      return false;
+    }
+    return !q.get("error");
+  }
+  async function renouveler() {
+    const r = await jeton("refresh_token", { refresh_token: session.suite }).catch(() => null);
+    if (r?.ok) garder(await r.json());
+    else if (r && r.status < 500) garder(null);
+    return !!r?.ok;
+  }
+  async function valide() {
+    if (!session) return false;
+    return session.fin > Date.now() || renouveler();
+  }
+  async function appeler(action, corps) {
+    if (!(await valide())) throw new Error("connexion");
+    const demander = () => fetch(`${C.url}/functions/v1/souffleur/${action}`, { method: "POST", body: corps && JSON.stringify(corps),
+      headers: { apikey: C.cle, Authorization: `Bearer ${session.acces}`, ...(corps && { "Content-Type": "application/json" }) } });
+    let r = await demander();
+    if (r.status === 401) { if (!(await renouveler())) throw new Error("connexion"); r = await demander(); }
+    if (!r.ok) throw new Error("serveur");
+    return r.json();
+  }
+  // profil : déjà connu, sinon demandé une fois à Supabase (sessions ouvertes avant cette version)
+  async function profil() {
+    if (session?.profil) return session.profil;
+    if (!(await valide())) return null;
+    const r = await fetch(`${C.url}/auth/v1/user`, { headers: { apikey: C.cle, Authorization: `Bearer ${session.acces}` } }).catch(() => null);
+    if (!r?.ok) return null;
+    session.profil = profilDe(await r.json());
+    localStorage.setItem("souffleur", JSON.stringify(session));
+    return session.profil;
+  }
+  function quitter() {
+    if (session) fetch(`${C.url}/auth/v1/logout?scope=local`, { method: "POST", headers: { apikey: C.cle, Authorization: `Bearer ${session.acces}` } }).catch(() => {});
+    garder(null);
+  }
+  // pastille : la photo Google, sinon l'initiale sur un rond gris
+  function pastille(p, taille) {
+    const el = document.createElement("span");
+    el.className = "pastille"; el.style.setProperty("--taille", taille + "px");
+    const initiale = (p?.nom || p?.email || "?").trim().charAt(0).toUpperCase();
+    el.textContent = initiale;
+    if (p?.photo) {
+      const img = new Image(taille, taille);
+      img.alt = ""; img.referrerPolicy = "no-referrer"; img.src = p.photo;
+      img.onload = () => { el.textContent = ""; el.append(img); };
+    }
+    return el;
+  }
+  const prenom = (p) => (p?.nom || "").split(/\s+/)[0] || (p?.email || "").split("@")[0];
+  const duree = (s) => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
+    return h ? `${h} h${m ? " " + String(m).padStart(2, "0") : ""}` : m ? `${m} min` : `${s} s`; };
+  const date = (d) => d ? new Date(d).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "";
+
+  return { C, RACINE, get connecte() { return !!session; }, connecter, terminer, appeler, profil, quitter, pastille, prenom, duree, date };
+})();
+
+// menu du compte dans l'en-tête : photo + prénom, puis Mon compte, Administration, Se déconnecter
+window.KS.menu = (hote, { compte, profil, surQuitter }) => {
+  const KS = window.KS;
+  hote.replaceChildren();
+  if (!compte) return;
+  profil = profil || { nom: "", photo: "", email: compte.email, depuis: "" };
+  const bouton = document.createElement("button");
+  bouton.type = "button"; bouton.className = "puce-compte"; bouton.setAttribute("aria-haspopup", "menu"); bouton.setAttribute("aria-expanded", "false");
+  const nom = document.createElement("span"); nom.className = "puce-nom"; nom.textContent = KS.prenom(profil) || "Mon compte";
+  bouton.append(KS.pastille(profil, 30), nom);
+  bouton.setAttribute("aria-label", `Compte de ${profil?.nom || compte.email}`);
+
+  const menu = document.createElement("div");
+  menu.className = "menu-compte"; menu.setAttribute("role", "menu"); menu.hidden = true;
+  const tete = document.createElement("div"); tete.className = "menu-tete";
+  const qui = document.createElement("div");
+  const n = document.createElement("b"); n.textContent = profil?.nom || "Votre compte";
+  const e = document.createElement("span"); e.textContent = compte.email;
+  qui.append(n, e); tete.append(KS.pastille(profil, 40), qui);
+  menu.append(tete);
+  const entree = (texte, action) => {
+    const el = document.createElement(typeof action === "string" ? "a" : "button");
+    el.className = "menu-entree"; el.setAttribute("role", "menuitem"); el.textContent = texte;
+    if (typeof action === "string") el.href = action; else { el.type = "button"; el.onclick = action; }
+    menu.append(el); return el;
+  };
+  entree("Mon compte", "compte.html");
+  if (compte.admin) entree("Administration", "admin.html");
+  entree("Se déconnecter", () => { KS.quitter(); fermer(); surQuitter(); });
+
+  const fermer = () => { menu.hidden = true; bouton.setAttribute("aria-expanded", "false"); };
+  bouton.onclick = () => {
+    const ouvrir = menu.hidden;
+    menu.hidden = !ouvrir; bouton.setAttribute("aria-expanded", String(ouvrir));
+    if (ouvrir) menu.querySelector(".menu-entree")?.focus();
+  };
+  menu.addEventListener("keydown", (ev) => {
+    const items = [...menu.querySelectorAll(".menu-entree")], i = items.indexOf(document.activeElement);
+    if (ev.key === "Escape") { fermer(); bouton.focus(); }
+    else if (ev.key === "ArrowDown") { ev.preventDefault(); items[(i + 1) % items.length].focus(); }
+    else if (ev.key === "ArrowUp") { ev.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+  });
+  // un seul écouteur par en-tête, même si le menu est refait
+  hote.fermer = fermer;
+  if (!hote.ecoute) { hote.ecoute = true; document.addEventListener("click", (ev) => { if (!hote.contains(ev.target)) hote.fermer?.(); }); }
+  hote.append(bouton, menu);
+};
+
+// retour arrière depuis Google : la page revient du cache, ses boutons doivent revivre
+addEventListener("pageshow", (e) => { if (e.persisted) for (const b of document.querySelectorAll("button:disabled")) b.disabled = false; });
