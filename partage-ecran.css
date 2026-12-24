@@ -1,0 +1,158 @@
+/* Le premier écran : la promesse, puis le comparateur, sur le même ciel. */
+.ouverture { width: min(1280px, 100% - 48px); margin-inline: auto; padding: clamp(28px, 4.6vw, 72px) 0 clamp(56px, 6vw, 88px); }
+.ouverture h1 { font-size: clamp(40px, 7.2vw, 112px); line-height: 1; max-width: none; text-align: center; }
+:lang(en) .ouverture h1 { font-size: clamp(38px, 6.3vw, 98px); }
+.ouverture .agir { display: grid; gap: 28px; justify-items: center; text-align: center; margin-top: 28px; }
+.ouverture .chapeau { color: #22342a; max-width: 56ch; font-size: 20px; text-wrap: balance; }
+.ouverture .boutons { justify-content: center; gap: 12px 24px; }
+.ouverture .bouton { min-height: 58px; border-radius: 29px; padding: 0 30px; font-size: 17px; }
+.ouverture .bouton:not(.principal) { background: rgb(255 255 255 / .7); }
+.ouverture .faits { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 36px; margin-top: 32px; }
+
+.partage { margin-top: clamp(44px, 5.4vw, 80px); text-align: center; }
+.partage h2 { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.15; letter-spacing: -.02em; }
+#aidePartage { color: #22342a; font-size: 16px; max-width: none; margin: 4px 0 26px; }
+.partage figure { margin: 0; }
+.partage figcaption { max-width: 92ch; margin: 28px auto 0; text-align: center; text-wrap: balance; color: #22342a; }
+.partage .comparateur { box-shadow: 0 0 0 10px rgb(255 255 255 / .55), 0 60px 90px -40px rgb(90 45 20 / .55); text-align: left; }
+
+@media (max-width: 820px) {
+  .ouverture { width: min(560px, 100% - 40px); }
+  .ouverture .agir { gap: 20px; } .ouverture .chapeau { font-size: 18px; } .ouverture .boutons { width: 100%; }
+  .ouverture .suite { width: 100%; text-align: center; padding: 6px 0; }
+  .ouverture .faits { display: grid; justify-content: start; }
+  .partage .comparateur { box-shadow: 0 0 0 6px rgb(255 255 255 / .55), 0 40px 60px -30px rgb(90 45 20 / .5); }
+}
+
+/* Deux vues d'une même réunion. Seul le calque de Kueline est découpé. */
+.comparateur {
+  --coupe: 50%;
+  --poignee: 46px;
+  isolation: isolate;
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 1200 / 640;
+  border-radius: 24px;
+  overflow: hidden;
+  user-select: none;
+  color: #17241d;
+  background:
+    url("grain.svg"),
+    radial-gradient(ellipse at 2% 94%, #b7c9a9, transparent 53%),
+    radial-gradient(ellipse at 99% 98%, #dd9d7f, transparent 51%),
+    radial-gradient(ellipse at 88% 0%, #ffc59c, transparent 46%),
+    linear-gradient(118deg, #d7e1ce, #f8eee2 34%, #f5e1cc 73%, #efccb2);
+}
+.comparateur img { display: block; width: 100%; height: auto; pointer-events: none; }
+.comparateur svg {
+  fill: none; stroke: currentColor; stroke-width: 1.6;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.barre-partage {
+  position: absolute; inset: 0 0 auto; z-index: 3;
+  display: flex; align-items: center; gap: .85cqw;
+  height: max(34px, 3.2cqw); padding: 0 1.6cqw;
+  background: #fff6; border-bottom: 1px solid #fffa;
+  font-size: clamp(12px, 1.2cqw, 15px);
+}
+.barre-partage img { width: 1.5em; }
+.barre-partage b { letter-spacing: -.025em; font-size: 1.08em; }
+.barre-partage > span:first-of-type {
+  color: #41483f; margin-right: auto; border-left: 1px solid #243b2c3d;
+  padding-left: 1em; margin-left: .2em; line-height: 1.1;
+}
+.barre-partage .reseau { width: 3.8em; margin-left: .5em; }
+.comparateur button {
+  color: inherit; background: #fff9; border: 1px solid #fffc;
+  box-shadow: 0 2px 6px #39220e09; font-size: inherit; font-weight: 600;
+  min-height: 0; border-radius: 9px;
+}
+.comparateur button:hover { background: white; }
+.comparateur button[aria-pressed=true] { background: var(--sapin); color: white; border-color: transparent; }
+.theme-partage { padding: .18em .65em; gap: .36em; line-height: 1.4; }
+.theme-partage svg { width: 1.12em; height: 1.12em; }
+.choix-vue {
+  position: absolute; z-index: 3; left: 50%; top: max(43px, 4.65cqw);
+  transform: translateX(-50%); display: flex; gap: 2.6cqw;
+  font-size: clamp(12px, 1.22cqw, 15px); white-space: nowrap;
+}
+.choix-vue button { padding: .56em 1em; }
+
+/* La photo et les commandes de visioconférence viennent du film de Kueline. */
+.appel-partage {
+  position: absolute; top: 17.5%; width: 62.667%;
+  left: clamp(3.333%, var(--coupe) * .30667 - 12%, 18.666%);
+  overflow: hidden; border-radius: 1.45cqw; background: #141518;
+  box-shadow: 0 2.5cqw 4cqw -1.5cqw #1d271b61, 0 .4cqw 1cqw #1a251a14;
+}
+.sous-titre {
+  position: absolute; left: 3%; bottom: 17%; width: 69%;
+  min-height: 19%; padding: 1.4% 2%;
+  color: #fff; background: #191a1e; border-radius: .85cqw;
+  font-size: 1.32cqw; font-weight: 500; text-align: left; line-height: 1.32;
+}
+.sous-titre strong { display: block; margin-bottom: .15em; font-size: .9em; }
+.vue-privee {
+  position: absolute; inset: 0; pointer-events: none;
+  clip-path: inset(0 0 0 var(--coupe));
+}
+.vue-privee .fenetre-partage {
+  position: absolute; right: 2%; top: 57.5%; transform: translateY(-50%);
+  width: clamp(47%, 54% - var(--coupe) * .14, 54%);
+  color-scheme: dark;
+  filter: drop-shadow(0 1.9cqw 2cqw #301d1845) drop-shadow(0 .15cqw .22cqw #301d1826);
+}
+.comparateur.clair .fenetre-partage { color-scheme: light; }
+
+/* Le champ natif gère aussi les flèches du clavier et les extrémités. */
+.comparateur input[type=range] {
+  appearance: none; position: absolute; inset: 0; z-index: 2;
+  width: 100%; height: 100%; padding: 0; border: 0; margin: 0;
+  opacity: 0; cursor: ew-resize; touch-action: pan-y;
+}
+.comparateur input::-webkit-slider-thumb { appearance: none; width: 1px; height: 1px; }
+.comparateur input::-moz-range-thumb { width: 1px; height: 1px; border: none; }
+.separation { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.separation::before {
+  content: ""; position: absolute; inset: 0 auto 0 var(--coupe);
+  width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 4px #17291d24;
+}
+.separation svg {
+  position: absolute; top: 50%;
+  left: clamp(var(--poignee) / 2, var(--coupe), 100% - var(--poignee) / 2);
+  width: var(--poignee); height: var(--poignee); padding: 10px;
+  transform: translate(-50%, -50%); border-radius: 50%;
+  color: #173327; background: white; box-shadow: 0 2px 12px #11291e42;
+}
+.comparateur input:focus-visible + .separation svg { outline: 3px solid #1a73d9; outline-offset: 3px; }
+.comparateur input:active + .separation svg { background: var(--sapin); color: white; }
+@media (min-width: 761px) and (max-width: 930px) {
+  .appel-partage { top: 20%; }
+  .vue-privee .fenetre-partage { top: 60%; }
+}
+/* Sur mobile, les fenêtres se superposent dans la hauteur. Le défilement
+   de la page reste disponible de part et d'autre de la poignée. */
+@media (max-width: 760px) {
+  .comparateur { aspect-ratio: 100 / 160; --poignee: 40px; border-radius: 18px; }
+  .barre-partage { height: 10cqw; min-height: 30px; gap: 1.8cqw; padding: 0 3cqw; }
+  .barre-partage > span:first-of-type { display: none; }
+  .barre-partage b { margin-right: auto; }
+  .choix-vue { top: 12cqw; gap: 10px; font-size: clamp(12px, 3.5cqw, 15px); }
+  .choix-vue button { padding: .65em 1.1em; }
+  .appel-partage { width: 92%; left: 4%; top: clamp(25cqw, var(--coupe) - 55cqw, 54cqw); border-radius: 3cqw; }
+  .sous-titre { font-size: 2.45cqw; border-radius: 1.5cqw; }
+  .vue-privee { clip-path: inset(var(--coupe) 0 0); }
+  .vue-privee .fenetre-partage {
+    width: 94%; right: 3%; transform: none;
+    top: clamp(56cqw, 56cqw + var(--coupe) * .32, 82cqw);
+  }
+  .comparateur input[type=range] {
+    writing-mode: vertical-lr; direction: ltr; left: calc(50% - 22px); width: 44px;
+    cursor: ns-resize; touch-action: pan-x;
+  }
+  .separation::before { inset: var(--coupe) 0 auto; width: auto; height: 2px; margin: -1px 0 0; }
+  .separation svg {
+    left: 50%; top: clamp(var(--poignee) / 2, var(--coupe), 100% - var(--poignee) / 2);
+    transform: translate(-50%, -50%) rotate(90deg); padding: 8px;
+  }
+}

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="564" height="448" viewBox="0 0 564 448">
+  <title>Suggestion de Kueline pendant une réunion en français</title>
+  <style>
+    :root {
+      --pane:#161719; --aside:#212225; --line:#424346; --text:#fafafa; --hint:#bebfc2;
+      --chip:#323336; --answer:#fafafa; --answer-text:#171719; --key:#dedee0;
+      --green:#41d695; --blue:#6cabff; --orange:#ffab58;
+    }
+    @media (prefers-color-scheme:light) {
+      :root {
+        --pane:#fff; --aside:#f4f4f4; --line:#dedede; --text:#101112; --hint:#55565a;
+        --chip:#ededed; --answer:#101112; --answer-text:#fff; --key:#383838;
+        --green:#128952; --blue:#1477e3; --orange:#dd7409;
+      }
+    }
+    text { font:14px "Segoe UI", Arial, sans-serif; fill:var(--text); }
+    .label { font-weight:600; }
+    .lead { font-size:21px; font-weight:650; letter-spacing:-.4px; }
+    .small { font-size:12px; }
+    .muted { fill:var(--hint); }
+    .icon { stroke:var(--hint); fill:none; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; }
+    .panel { fill:var(--pane); fill-opacity:.95; stroke:var(--line); }
+    .pill { fill:var(--chip); }
+    .reply { fill:var(--answer-text); font-weight:600; }
+  </style>
+
+  <!-- Barre flottante. L’œil barré indique l’option active. -->
+  <rect class="panel" x=".5" y=".5" width="563" height="51" rx="25.5"/>
+  <path transform="translate(8.3 6) scale(.4)" fill="var(--text)" stroke="var(--text)" stroke-width="1.8" stroke-linejoin="round"
+        d="M24.5 28.5a8.5 8.5 0 0 1 17 0v43a8.5 8.5 0 0 1-17 0zM47 36.2A28.5 15.2 0 0 1 75.5 21A14 14 0 0 0 70.81 34.1A12 12 0 1 1 47 36.2zM47 63.8A28.5 15.2 0 0 0 75.5 79A14 14 0 0 1 70.81 65.9A12 12 0 1 0 47 63.8z"/>
+  <circle cx="56" cy="26" r="4" fill="var(--green)"/>
+  <text x="69" y="31">À l’écoute</text>
+  <g transform="translate(56)">
+  <rect x="174" y="8" width="119" height="36" rx="18" fill="var(--answer)"/>
+  <text class="reply" x="188" y="31">Répondre</text>
+  <rect x="258" y="16" width="25" height="20" rx="5" fill="var(--key)"/>
+  <text class="small reply" x="270.5" y="30" text-anchor="middle">F9</text>
+  </g>
+  <g class="icon">
+    <path d="M375 20v12m5-12v12"/>
+    <path d="M400 26q7.5-10 15 0-7.5 10-15 0Zm1 7 13-14"/>
+    <rect x="434" y="18.5" width="9" height="15" rx="1.8"/>
+    <path d="M438 31h1m23-8h8m5 0h2m-15 6h2m5 0h8"/>
+    <circle cx="472.5" cy="23" r="2.1"/><circle cx="466.5" cy="29" r="2.1"/>
+    <path d="m496 29 5-5 5 5m21-8 10 10m0-10-10 10"/>
+  </g>
+
+  <!-- Les deux colonnes de la réponse, puis le champ de correction. -->
+  <rect class="panel" x=".5" y="62.5" width="563" height="385" rx="21"/>
+  <path d="M397 63h145q21 0 21 21v254H397Z" fill="var(--aside)" opacity=".85"/>
+  <path d="M397 63v275M1 338h562" stroke="var(--line)" fill="none"/>
+  <circle cx="23" cy="89" r="4" fill="var(--blue)"/>
+  <text x="36" y="94" class="label">Eux demandent</text>
+  <text x="267" y="94" class="small muted">Corriger</text>
+  <text x="338" y="94" class="small muted">Copier</text>
+  <text x="19" y="125" class="muted" style="font-size:16px">
+    Si je relance le paiement, comment éviter
+    <tspan x="19" dy="21">un double débit ?</tspan>
+  </text>
+  <text x="19" y="185" class="lead">
+    On garde la même référence
+    <tspan x="19" dy="26">à chaque tentative.</tspan>
+  </text>
+  <text x="19" y="243" style="font-size:15px">
+    Le serveur retrouve le paiement initial et renvoie
+    <tspan x="19" dy="22">le résultat sans débiter le client une deuxième fois.</tspan>
+  </text>
+  <g class="pill">
+    <rect x="17" y="292" width="97" height="29" rx="14.5"/>
+    <rect x="119" y="292" width="58" height="29" rx="14.5"/>
+    <rect x="182" y="292" width="113" height="29" rx="14.5"/>
+    <rect x="300" y="292" width="82" height="29" rx="14.5"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="small" x="65.5" y="311">Plus de détails</text>
+    <text class="small" x="148" y="311">Expert</text>
+    <text class="small" x="238.5" y="311">Exemple de code</text>
+    <text class="small" x="341" y="311">Plus simple</text>
+  </g>
+  <circle cx="416" cy="89" r="4" fill="var(--orange)"/>
+  <text x="428" y="94" class="label">Moi, je dis</text>
+  <rect x="410" y="109" width="137" height="29" rx="14.5" class="pill"/>
+  <g class="icon" stroke-width="1.4">
+    <rect x="423" y="116" width="5" height="9" rx="2.5"/>
+    <path d="M420.5 123a5 5 0 0 0 10 0m-5 5v3"/>
+  </g>
+  <text class="small" x="438" y="128">Couper ma voix</text>
+  <text x="412" y="167" class="muted">
+    Parlez pour voir
+    <tspan x="412" dy="21">la suite de votre</tspan>
+    <tspan x="412" dy="21">explication.</tspan>
+  </text>
+  <rect x="14" y="353" width="536" height="42" rx="21" class="pill" stroke="var(--line)"/>
+  <text x="32" y="379" class="muted">Mal entendu ? Corrigez ou tapez la question</text>
+  <path class="icon" d="M529 381v-14m-5 5 5-5 5 5M21 417l4 4 4-4"/>
+  <text x="38" y="423" class="small">Entendu</text>
+  <text x="506" y="423" class="small muted">Effacer</text>
+</svg>

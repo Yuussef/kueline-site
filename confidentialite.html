@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Confidentialité · Kueline</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="large"><a class="marque" href="./"><img src="logo.svg" alt="" width="32" height="32">Kueline</a></header>
+<main class="large texte">
+<h1>Confidentialité</h1>
+<p>Responsable : Youssef Youssef. Contact : <span class="email-support">l'adresse de contact du site</span>.</p>
+<h2>Ce qui reste sur votre PC</h2>
+<p>Le son de la réunion et la transcription complète. Ils ne sont pas envoyés, et la transcription disparaît quand vous fermez Kueline.</p>
+<h2>Ce qui est envoyé pour écrire une réponse</h2>
+<p>Les dernières phrases transcrites, la question, la réponse précédente si vous en demandez une suite, et le contexte que vous avez écrit. Ce texte passe par notre serveur, puis par Groq, Inc. (États-Unis), qui fait tourner l'IA. Notre serveur ne l'enregistre pas. Groq applique ses propres règles de conservation.</p>
+<h2>Ce que nous gardons</h2>
+<ul><li>Votre compte : adresse e-mail, nom et photo transmis par Google lors de la connexion.</li><li>Votre usage : secondes d'écoute utilisées et nombre de réponses, pour appliquer le temps offert et les limites.</li><li>Votre avis, si vous en laissez un : note, texte, et le nom et le métier que vous choisissez d'écrire. Il n'est publié que si vous cochez votre accord. Vous pouvez le modifier ou le retirer dans « Mon compte ».</li></ul>
+<p>Pendant la bêta, aucune donnée de paiement n'est demandée ni gardée.</p>
+<h2>Supprimer votre compte</h2>
+<p>Connectez-vous sur ce site, ouvrez « <a href="compte.html">Mon compte</a> », puis cliquez sur « Supprimer mon compte ». Votre compte, votre usage et votre avis sont effacés tout de suite.</p>
+<h2>Nos prestataires</h2>
+<p>Supabase (comptes et serveur), Groq (IA), Google (connexion), GitHub (site et téléchargement). Leurs serveurs sont aux États-Unis.</p>
+<h2>Les autres participants</h2>
+<p>Kueline transcrit aussi leurs paroles. C'est à vous de les prévenir et d'avoir leur accord quand il est nécessaire.</p>
+<h2>Vos droits</h2>
+<p>Vous pouvez demander l'accès à vos données, leur correction, leur suppression ou leur copie, en écrivant à l'adresse ci-dessus. Vous pouvez aussi saisir l'autorité de protection des données de votre pays : la CNDP au Maroc (cndp.ma), la CNIL en France (cnil.fr).</p>
+<h2>La mesure d'audience du site</h2>
+<p>Pour savoir si ce site est utile, nous comptons ses visites nous-mêmes, sans publicité, sans cookie et sans service d'un autre. Rien n'est écrit dans votre navigateur pour cela.</p>
+<ul><li>Ce que nous notons : les pages vues, le temps passé, les clics sur les boutons principaux, le site d'où vous venez, le pays, la langue, le type d'appareil, le navigateur et le système.</li><li>Votre adresse IP sert un instant à calculer une empreinte anonyme, différente chaque jour. Elle n'est pas gardée avec vos visites.</li><li>Ces mesures ne sont jamais reliées à votre compte, et sont effacées après 13 mois.</li></ul>
+<p id="etatMesure" role="status"></p>
+<p><button id="refuserMesure" type="button" hidden>Refuser la mesure d'audience</button></p>
+<p>Ce site garde aussi votre connexion dans votre navigateur, et votre refus de la mesure si vous l'avez demandé.</p>
+</main>
+<footer class="large"><a href="conditions.html">Conditions d'utilisation</a><a href="confidentialite.html">Confidentialité</a><a href="mentions.html">Mentions légales</a><a class="contact" hidden></a><a href="en/confidentialite.html" hreflang="en" lang="en">English</a></footer>
+<script src="config.js"></script>
+<script src="contact.js"></script>
+<script src="mesure.js"></script>
+</body>
+</html>

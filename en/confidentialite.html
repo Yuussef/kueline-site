@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Privacy · Kueline</title>
+<link rel="icon" href="../logo.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="large"><a class="marque" href="./"><img src="../logo.svg" alt="" width="32" height="32">Kueline</a></header>
+<main class="large texte">
+<h1>Privacy</h1>
+<p>Data controller: Youssef Youssef. Contact: <span class="email-support">the contact address on this site</span>.</p>
+<h2>What stays on your PC</h2>
+<p>The meeting audio and the full transcript. They are not sent, and the transcript disappears when you close Kueline.</p>
+<h2>What is sent to write an answer</h2>
+<p>The last transcribed sentences, the question, the previous answer if you ask for more, and the context you wrote. This text goes through our server, then to Groq, Inc. (United States), which runs the AI. Our server does not store it. Groq applies its own retention rules.</p>
+<h2>What we keep</h2>
+<ul><li>Your account: email address, name and photo provided by Google when you sign in.</li><li>Your usage: seconds of listening used and number of answers, to apply the free time and the limits.</li><li>Your review, if you leave one: rating, text, and the name and job you choose to write. It is only published if you tick your consent. You can edit or remove it in “My account”.</li></ul>
+<p>During the beta, no payment data is requested or kept.</p>
+<h2>Deleting your account</h2>
+<p>Sign in on this site, open “ <a href="compte.html">My account</a> ”, then click “Delete my account”. Your account, usage and review are erased right away.</p>
+<h2>Our providers</h2>
+<p>Supabase (accounts and server), Groq (AI), Google (sign-in), GitHub (site and download). Their servers are in the United States.</p>
+<h2>Other participants</h2>
+<p>Kueline also transcribes what they say. It is up to you to tell them and to get their consent when it is required.</p>
+<h2>Your rights</h2>
+<p>You can ask to access, correct, delete or copy your data by writing to the address above. You can also contact your country's data protection authority: the CNDP in Morocco (cndp.ma), the CNIL in France (cnil.fr).</p>
+<h2>How we count visits</h2>
+<p>To know whether this site is useful, we count its visits ourselves, with no ads, no cookies and no outside analytics service. Nothing is written in your browser for this.</p>
+<ul><li>What we record: pages viewed, time spent, clicks on the main buttons, the site you came from, country, language, device type, browser and system.</li><li>Your IP address is used for a moment to compute an anonymous fingerprint that changes every day. It is not kept with your visits.</li><li>These records are never linked to your account, and are erased after 13 months.</li></ul>
+<p id="etatMesure" role="status"></p>
+<p><button id="refuserMesure" type="button" hidden>Refuse visit counting</button></p>
+<p>This site also keeps your sign-in in your browser, and your refusal of visit counting if you asked for it.</p>
+</main>
+<footer class="large"><a href="conditions.html">Terms of use</a><a href="confidentialite.html">Privacy</a><a href="mentions.html">Legal notice</a><a class="contact" hidden></a><a href="../confidentialite.html" hreflang="fr" lang="fr">Français</a></footer>
+<script src="../config.js"></script>
+<script src="../contact.js"></script>
+<script src="../mesure.js"></script>
+</body>
+</html>
