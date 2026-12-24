@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<title>Administration de Kueline</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- Avant l'accès : connexion, ou compte refusé. -->
+<div id="porte" class="porte">
+  <div class="porte-carte">
+    <img src="logo.svg" width="44" height="44" alt="">
+    <h1 id="porteTitre">Espace administrateur</h1>
+    <p id="porteTexte">Chargement…</p>
+    <div class="boutons">
+      <button id="connexion" type="button" class="google" hidden>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        Continuer avec Google</button>
+      <button id="changer" type="button" class="second" hidden>Changer de compte</button>
+    </div>
+    <a class="retour" href="./">Retour au site</a>
+  </div>
+</div>
+
+<div id="appli" class="appli" hidden>
+  <aside class="cote">
+    <a class="marque" href="#tableau"><img src="logo.svg" width="26" height="26" alt=""> Kueline <span class="etiquette">Admin</span></a>
+    <nav aria-label="Sections">
+      <a href="#tableau" data-vue="tableau"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="6" height="7" rx="1.5"/><rect x="11" y="3" width="6" height="4" rx="1.5"/><rect x="11" y="9" width="6" height="8" rx="1.5"/><rect x="3" y="12" width="6" height="5" rx="1.5"/></svg>Tableau de bord</a>
+      <a href="#audience" data-vue="audience"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17V9M8 17V4M13 17v-6M18 17V7"/></svg>Audience</a>
+      <a href="#comptes" data-vue="comptes"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="7" r="3"/><path d="M2.5 16.5c.8-2.8 3-4.3 5.5-4.3s4.7 1.5 5.5 4.3"/><path d="M13 4.2a3 3 0 010 5.6M15.5 12.6c1 .7 1.7 1.9 2 3.9"/></svg>Comptes</a>
+      <a href="#avis" data-vue="avis"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v10H9l-4 3v-3H3z"/></svg>Avis</a>
+      <a href="#reglages" data-vue="reglages"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h8M15 6h2M3 14h2M9 14h8"/><circle cx="13" cy="6" r="2"/><circle cx="7" cy="14" r="2"/></svg>Réglages</a>
+      <a href="#journal" data-vue="journal"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="2.5" width="12" height="15" rx="2"/><path d="M7 7h6M7 10h6M7 13h3"/></svg>Journal</a>
+    </nav>
+    <div class="pied">
+      <p id="modeStripe" class="mode" hidden>Stripe en mode test</p>
+      <p id="moi" class="moi"></p>
+      <div class="pied-liens"><a href="./">Voir le site</a><button id="quitter" type="button" class="lien">Se déconnecter</button></div>
+    </div>
+  </aside>
+
+  <main id="principal">
+    <header class="entete">
+      <h1 id="titre">Tableau de bord</h1>
+      <span id="maj" class="note" aria-live="polite"></span>
+      <button id="actualiser" type="button" class="second petit">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10a6 6 0 11-1.8-4.3M16 3.5v3.7h-3.7"/></svg>Actualiser</button>
+    </header>
+
+    <!-- Tableau de bord -->
+    <section id="vue-tableau" class="vue" aria-labelledby="titre">
+      <div class="tuiles">
+        <article class="tuile"><h2>Comptes</h2><p class="chiffre" id="kComptes">–</p><p class="sous" id="kComptesSous"></p></article>
+        <article class="tuile"><h2>Abonnés actifs</h2><p class="chiffre" id="kAbonnes">–</p><p class="sous" id="kAbonnesSous"></p></article>
+        <article class="tuile"><h2>Revenu mensuel estimé</h2><p class="chiffre" id="kRevenu">–</p><p class="sous" id="kRevenuSous"></p></article>
+        <article class="tuile"><h2>En écoute maintenant</h2><p class="chiffre" id="kEcoute">–</p><p class="sous" id="kEcouteSous"></p></article>
+      </div>
+      <div class="grille">
+        <article class="carte etendue">
+          <header class="carte-tete"><h2>Inscriptions</h2><p class="note" id="inscriptionsTotal">30 derniers jours</p></header>
+          <div id="graphe" class="graphe"></div>
+        </article>
+        <article class="carte">
+          <header class="carte-tete"><h2>De l'inscription à l'abonnement</h2></header>
+          <ol id="entonnoir" class="entonnoir"></ol>
+        </article>
+        <article class="carte">
+          <header class="carte-tete"><h2>À surveiller</h2></header>
+          <ul id="surveiller" class="surveiller"></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Audience du site -->
+    <section id="vue-audience" class="vue" hidden aria-labelledby="titre">
+      <article class="carte direct">
+        <div class="direct-compte">
+          <h2><span class="point" aria-hidden="true"></span>En ce moment sur le site</h2>
+          <p class="chiffre" id="dPresents">–</p>
+          <p class="sous">visiteurs actifs depuis 5 minutes</p>
+          <p class="sous" id="dApp"></p>
+        </div>
+        <div><h3>Pages vues, 30 dernières minutes</h3><div id="dMinutes" class="graphe mini"></div>
+          <h3>Pays</h3><ol id="dPays" class="entonnoir"></ol></div>
+        <div><h3>Pages regardées</h3><ol id="dPages" class="entonnoir"></ol></div>
+        <div><h3>Dernières activités</h3><ul id="dDerniers" class="historique"></ul></div>
+      </article>
+      <div class="outils">
+        <div class="filtres" id="periodes" role="group" aria-label="Période">
+          <button type="button" data-jours="1" aria-pressed="false">Aujourd'hui</button>
+          <button type="button" data-jours="7" aria-pressed="true">7 jours</button>
+          <button type="button" data-jours="30" aria-pressed="false">30 jours</button>
+          <button type="button" data-jours="90" aria-pressed="false">90 jours</button>
+          <button type="button" data-jours="365" aria-pressed="false">12 mois</button>
+        </div>
+        <span class="note" id="aDepuis"></span>
+      </div>
+      <div class="tuiles cinq" id="aTuiles"></div>
+      <div class="grille">
+        <article class="carte etendue">
+          <header class="carte-tete"><h2>Visiteurs</h2><p class="note" id="aTotal"></p></header>
+          <div id="aGraphe" class="graphe"></div>
+        </article>
+        <article class="carte"><header class="carte-tete"><h2>De la visite à l'application</h2></header><ol id="aEntonnoir" class="entonnoir"></ol></article>
+        <article class="carte"><header class="carte-tete"><h2>Clics importants</h2><p class="note">visiteurs</p></header><ol id="aActions" class="entonnoir"></ol></article>
+        <article class="carte"><header class="carte-tete"><h2>D'où ils viennent</h2><p class="note">visiteurs</p></header><ol id="aSources" class="entonnoir"></ol></article>
+        <article class="carte"><header class="carte-tete"><h2>Pays</h2><p class="note">visiteurs</p></header><ol id="aPays" class="entonnoir"></ol></article>
+        <article class="carte"><header class="carte-tete"><h2>Pages les plus vues</h2><p class="note">visiteurs</p></header><ol id="aPages" class="entonnoir"></ol></article>
+        <article class="carte"><header class="carte-tete"><h2>Canaux</h2><p class="note">visiteurs</p></header><ol id="aCanaux" class="entonnoir"></ol></article>
+        <article class="carte"><header class="carte-tete"><h2>Appareils</h2><p class="note">visiteurs</p></header><ol id="aAppareils" class="entonnoir"></ol></article>
+        <article class="carte"><header class="carte-tete"><h2>Systèmes</h2><p class="note">visiteurs</p></header><ol id="aSystemes" class="entonnoir"></ol></article>
+        <article class="carte"><header class="carte-tete"><h2>Navigateurs</h2><p class="note">visiteurs</p></header><ol id="aNavigateurs" class="entonnoir"></ol></article>
+        <article class="carte"><header class="carte-tete"><h2>Langues</h2><p class="note">visiteurs</p></header><ol id="aLangues" class="entonnoir"></ol></article>
+        <article class="carte etendue"><header class="carte-tete"><h2>Campagnes</h2><p class="note">visiteurs</p></header><ol id="aCampagnes" class="entonnoir"></ol>
+          <p class="aide">Pour suivre une publicité ou une vidéo, partagez un lien comme <code>https://kueline.com/?utm_source=tiktok&amp;utm_campaign=lancement</code></p></article>
+      </div>
+      <p class="aide">Une personne qui revient un autre jour compte à nouveau : sans cookie, on ne peut pas la reconnaître. Vos propres visites, depuis ce navigateur, ne sont pas comptées. Les robots connus non plus.</p>
+    </section>
+
+    <!-- Comptes -->
+    <section id="vue-comptes" class="vue" hidden aria-labelledby="titre">
+      <div class="outils">
+        <label class="recherche"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4"/></svg>
+          <input type="search" id="recherche" placeholder="Chercher un e-mail" aria-label="Chercher un e-mail" autocomplete="off"></label>
+        <div class="filtres" id="filtres" role="group" aria-label="Filtrer les comptes">
+          <button type="button" data-filtre="tous" aria-pressed="true">Tous</button>
+          <button type="button" data-filtre="actifs" aria-pressed="false">Actifs 7 j</button>
+          <button type="button" data-filtre="essai" aria-pressed="false">En essai</button>
+          <button type="button" data-filtre="essai_fini" aria-pressed="false">Essai terminé</button>
+          <button type="button" data-filtre="abonne" aria-pressed="false">Abonnés</button>
+          <button type="button" data-filtre="resilie" aria-pressed="false">Résiliés</button>
+          <button type="button" data-filtre="quota_atteint" aria-pressed="false">Quota atteint</button>
+          <button type="button" data-filtre="suspendu" aria-pressed="false">Suspendus</button>
+        </div>
+      </div>
+      <div class="cadre">
+        <table class="table">
+          <thead><tr><th scope="col">E-mail</th><th scope="col">Statut</th><th scope="col" class="col-usage">Utilisation</th><th scope="col" class="col-ecoute">Dernière écoute</th><th scope="col" class="col-cree">Inscrit le</th></tr></thead>
+          <tbody id="lignes"></tbody>
+        </table>
+        <p id="vide" class="vide" hidden></p>
+      </div>
+      <div class="pages"><span id="compteur" class="note"></span>
+        <button id="precedent" type="button" class="second petit">Précédent</button><button id="suivant" type="button" class="second petit">Suivant</button></div>
+    </section>
+
+    <!-- Réglages -->
+    <section id="vue-reglages" class="vue" hidden aria-labelledby="titre">
+      <form id="formReglages" class="reglages" novalidate>
+        <fieldset class="carte">
+          <legend>Essai gratuit</legend>
+          <label class="champ">Durée de l'essai
+            <span class="saisie"><input type="number" name="essai_minutes" min="0" max="1440" step="0.5" required><span>min</span></span></label>
+          <label class="champ">Réponses d'IA au plus pendant l'essai
+            <span class="saisie"><input type="number" name="essai_reponses" min="0" max="10000" step="1" required><span>réponses</span></span></label>
+        </fieldset>
+        <fieldset class="carte">
+          <legend>Abonnement</legend>
+          <label class="champ">Heures d'écoute par mois
+            <span class="saisie"><input type="number" name="quota_heures" min="0.5" max="744" step="0.5" required><span>h</span></span></label>
+          <p id="quotaFixe" class="aide" hidden>Fixé par le serveur (deployer.ps1 -HeuresParMois) : ce champ ne s'applique pas tant que ce réglage existe.</p>
+          <label class="champ">Prévenir l'abonné à
+            <span class="saisie"><input type="number" name="alerte_pourcent" min="1" max="100" step="1" required><span>% des heures</span></span></label>
+          <p class="aide">Prix : <b id="prixAff">–</b> par mois. Il se change dans Stripe puis avec deployer.ps1 -PrixCentimes. Pensez aussi aux textes du site et aux conditions d'utilisation si vous changez les heures ou le prix.</p>
+        </fieldset>
+        <fieldset class="carte">
+          <legend>Garde-fous contre les abus</legend>
+          <label class="champ">Réponses par minute, au plus
+            <span class="saisie"><input type="number" name="abonne_par_minute" min="1" max="1000" step="1" required><span>par compte</span></span></label>
+          <label class="champ">Réponses par jour, au plus
+            <span class="saisie"><input type="number" name="abonne_par_jour" min="1" max="100000" step="1" required><span>par compte</span></span></label>
+        </fieldset>
+        <div class="barre-form"><button type="submit" class="principal">Enregistrer les réglages</button><span id="regMsg" class="note" role="status"></span></div>
+      </form>
+    </section>
+
+    <!-- Avis -->
+    <section id="vue-avis" class="vue" hidden aria-labelledby="titre">
+      <p class="intro note" id="avisResume"></p>
+      <div class="cadre">
+        <table class="table">
+          <thead><tr><th scope="col">Quand</th><th scope="col">Note</th><th scope="col">Avis</th><th scope="col">Publication</th><th scope="col">Compte</th></tr></thead>
+          <tbody id="listeAvis"></tbody>
+        </table>
+        <p id="avisVide" class="vide" hidden>Aucun avis pour l'instant.</p>
+      </div>
+      <p class="aide">Ne publiez que les avis marqués « D'accord », sans changer leur texte. Un avis retiré par son auteur doit aussi être retiré du site.</p>
+    </section>
+
+    <!-- Journal -->
+    <section id="vue-journal" class="vue" hidden aria-labelledby="titre">
+      <p class="intro note">Chaque action faite ici est notée : qui, quoi, quand.</p>
+      <div class="cadre">
+        <table class="table">
+          <thead><tr><th scope="col">Quand</th><th scope="col">Action</th><th scope="col">Compte</th><th scope="col" class="col-cree">Par</th></tr></thead>
+          <tbody id="journal"></tbody>
+        </table>
+        <p id="journalVide" class="vide" hidden>Aucune action pour l'instant.</p>
+      </div>
+      <div class="pages"><span id="journalCompteur" class="note"></span>
+        <button id="jPrecedent" type="button" class="second petit">Précédent</button><button id="jSuivant" type="button" class="second petit">Suivant</button></div>
+    </section>
+  </main>
+</div>
+
+<!-- Fiche d'un compte -->
+<dialog id="fiche" class="fiche" aria-labelledby="ficheEmail">
+  <div id="ficheCorps"></div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
