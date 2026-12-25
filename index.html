@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kueline, l'assistant qui vous souffle quoi répondre en réunion</title>
+<meta name="description" content="Kueline écoute votre réunion Teams, Meet ou Zoom sur votre ordinateur et écrit la réponse à la question posée. Gratuit pendant la bêta.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' https://*.googleusercontent.com; media-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://kueline.com/">
+<link rel="alternate" hreflang="fr" href="https://kueline.com/">
+<link rel="alternate" hreflang="en" href="https://kueline.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://kueline.com/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kueline : la réponse s'écrit sous vos yeux">
+<meta property="og:description" content="L'assistant qui vous souffle quoi répondre en réunion : vente, produit, marketing, tech, gestion de projet.">
+<meta property="og:image" content="https://kueline.com/partage.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg?v=91b7a757">
+<link rel="stylesheet" href="style.css?v=a15bb61b">
+<link rel="stylesheet" href="accueil.css?v=b2dd4371">
+<link rel="stylesheet" href="demo.css?v=01e55b95">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://kueline.com/#kueline", "name": "Kueline", "url": "https://kueline.com/", "logo": "https://kueline.com/logo.svg"}, {"@type": "WebSite", "@id": "https://kueline.com/#site", "name": "Kueline", "url": "https://kueline.com/", "inLanguage": ["fr", "en"], "publisher": {"@id": "https://kueline.com/#kueline"}}, {"@type": "SoftwareApplication", "name": "Kueline", "url": "https://kueline.com/", "description": "Kueline écoute votre réunion Teams, Meet ou Zoom sur votre ordinateur et écrit la réponse à la question posée. Gratuit pendant la bêta.", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows 10, Windows 11", "inLanguage": "fr", "image": "https://kueline.com/partage.png", "publisher": {"@id": "https://kueline.com/#kueline"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "VideoObject", "name": "Démonstration de Kueline en 30 secondes", "description": "Une cliente demande comment éviter un double débit quand un paiement est relancé. Kueline écoute, puis écrit une phrase à dire et trois points clés. Un clic sur « Plus simple » reformule la réponse.", "thumbnailUrl": "https://kueline.com/demo.webp", "contentUrl": "https://kueline.com/demo.mp4", "uploadDate": "2026-12-23T21:18:00+01:00", "duration": "PT30S", "inLanguage": "fr"}]}</script>
+</head>
+<body>
+<a class="sauter" href="#contenu">Aller au contenu</a>
+<header class="haut">
+  <div class="large barre">
+    <a class="marque" href="./"><img src="logo.svg?v=91b7a757" alt="" width="30" height="30">Kueline</a>
+    <nav aria-label="Sections">
+      <a href="#exemples">Démo</a>
+      <a href="#fonctions">Fonctions</a>
+      <a href="#confidentialite">Confidentialité</a>
+      <a href="#installer">Installation</a>
+      <a href="#prix" class="payant">Prix</a><a href="#beta" class="beta-seul">Bêta gratuite</a>
+      <a href="#questions">Questions</a>
+    </nav>
+    <div class="actions">
+      <a class="langue" href="en/" hreflang="en" lang="en">English</a>
+      <button id="compteHaut" type="button" class="lien" hidden>Se connecter</button>
+      <div id="menuCompte" class="hote-menu"></div>
+      <a class="bouton principal petit telecharger" href="#telecharger">Télécharger</a>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+  <div class="ciel">
+  <section class="ouverture">
+    <div class="promesse">
+      <h1><span>Ne cherchez plus vos mots.</span> <span>Kueline vous souffle la réponse.</span></h1>
+      <ul class="faits">
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 5.5V10l3 2"/></svg><span class="credit">Temps d'écoute offert</span></li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4.5h8A1.5 1.5 0 0 1 17.5 6v8M14 15.5H4A1.5 1.5 0 0 1 2.5 14V6c0-.6.3-1.1.8-1.3M2.5 8.5h5M12 8.5h5.5M3 2l14 16"/></svg>Sans carte bancaire</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5l6-.9v5.4H3zM11 3.8l6-.9v6.6h-6zM3 11.5h6v5.4L3 16zM11 11.5h6v6.6l-6-.9z"/></svg><span class="systemes">Windows 10 ou 11</span></li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3.5"/><path d="M3.5 17a6.5 6.5 0 0 1 13 0"/></svg>Compte Google requis</li>
+      </ul>
+    </div>
+    <div class="agir">
+      <p class="chapeau">Votre assistant IA écoute vos réunions Teams, Meet et Zoom et vous propose des réponses adaptées à votre métier, en temps réel.</p>
+      <div class="boutons">
+        <a class="bouton principal telecharger" href="#telecharger"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10"/></svg>Télécharger pour Windows</a>
+        <a class="bouton telecharger-mac" href="#mac" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10"/></svg>Télécharger pour Mac</a>
+        <a class="bouton voir-demo" href="#exemples"><svg class="plein" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg>Voir la démo</a>
+      </div>
+      <p id="message" role="status" hidden></p>
+    </div>
+  </section>
+
+  <section class="large essai" id="exemples" aria-labelledby="titreExemples">
+    <div class="essai-tete">
+      <h2 id="titreExemples">Choisissez votre métier, Kueline répond</h2>
+      <div class="metiers" role="group" aria-label="Choisir un métier" hidden>
+        <button type="button" data-metier="vente" aria-pressed="true">Commercial</button>
+        <button type="button" data-metier="dev" aria-pressed="false">Développeur</button>
+        <button type="button" data-metier="projet" aria-pressed="false">Chef de projet</button>
+        <button type="button" data-metier="produit" aria-pressed="false">Product manager</button>
+        <button type="button" data-metier="marketing" aria-pressed="false">Marketing</button>
+      </div>
+    </div>
+    <div class="simulation" data-etape="fini">
+      <div class="k-barre">
+        <svg class="k-logo" viewBox="23.6 19.1 53.7 61.8" aria-hidden="true"><path d="M24.5 28.5a8.5 8.5 0 0 1 17 0v43a8.5 8.5 0 0 1-17 0zM47 36.2A28.5 15.2 0 0 1 75.5 21A14 14 0 0 0 70.81 34.1A12 12 0 1 1 47 36.2zM47 63.8A28.5 15.2 0 0 0 75.5 79A14 14 0 0 1 70.81 65.9A12 12 0 1 0 47 63.8z"/></svg>
+        <span class="k-statut">À l'écoute</span>
+        <span class="k-onde" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <button type="button" class="k-repondre" hidden>Répondre <kbd aria-hidden="true">F9</kbd></button>
+        <a class="k-icone" href="#telephone" title="Réponses sur votre téléphone" aria-label="Réponses sur votre téléphone : voir comment"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.5" y="1.5" width="7" height="13" rx="1.6"/><path d="M7.3 12.3h1.4"/></svg></a>
+      </div>
+      <div class="k-corps">
+        <div class="k-eux">
+          <p class="k-voix">Eux demandent</p>
+          <p class="k-question">Votre offre est 30 % plus chère que celle de votre concurrent. Pourquoi vous choisir ?</p>
+          <p class="k-detection" aria-hidden="true"><i></i><b>Question détectée</b> <span>Rédaction de la réponse…</span></p>
+          <div class="k-reponse">
+            <p class="k-dire">Comparons le coût total sur douze mois, en incluant l'intégration, la formation et le support. C'est sur ces éléments que notre offre se différencie.</p>
+            <ol>
+              <li>Demandez ce que le devis concurrent comprend vraiment.</li>
+              <li>Chiffrez ce qui resterait à leur charge : installation, formation, support.</li>
+              <li>Revenez au prix une fois les deux offres sur le même périmètre.</li>
+            </ol>
+          </div>
+          <div class="k-suites" role="group" aria-label="Reprendre la réponse" hidden>
+            <button type="button" data-suite="details" aria-pressed="false">Plus de détails</button>
+            <button type="button" data-suite="expert" aria-pressed="false">Expert</button>
+            <button type="button" data-suite="exemple" aria-pressed="false">Exemple concret</button>
+            <button type="button" data-suite="code" aria-pressed="false" hidden>Exemple de code</button>
+            <button type="button" data-suite="simple" aria-pressed="false">Plus simple</button>
+          </div>
+        </div>
+        <div class="k-moi" aria-hidden="true">
+          <p class="k-voix">Moi, je dis</p>
+          <p>Parlez : la suite à dire s'affichera ici.</p>
+        </div>
+      </div>
+    </div>
+    <div class="essai-pied">
+      <div class="essai-commandes" hidden>
+        <button type="button" class="autre"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>Autre question</button>
+        <button type="button" class="rejouer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 6A5.3 5.3 0 1 1 2.7 8.8M3 2.5V6h3.5"/></svg><span>Rejouer</span></button>
+      </div>
+      <p class="note">Simulation interactive : ces réponses ont été écrites à l'avance.</p>
+    </div>
+    <p class="discret" id="annonceDemo" role="status"></p>
+  </section>
+  </div>
+
+  <section class="large compatible" aria-labelledby="titreCompatible">
+    <h2 id="titreCompatible">Si vous l'entendez sur votre PC, Kueline l'entend aussi</h2>
+    <ul><li>Microsoft Teams</li><li>Google Meet</li><li>Zoom</li><li>Slack</li><li>Discord</li></ul>
+  </section>
+
+  <section class="telephone-bande" id="telephone" aria-labelledby="titreTelephone">
+    <div class="large">
+      <div class="tel-texte">
+        <h2 id="titreTelephone">Votre réponse, juste sous les yeux.</h2>
+        <p>Scannez un QR code et retrouvez les réponses de Kueline directement sur votre téléphone. Gardez votre réunion en plein écran sur votre ordinateur.</p>
+        <ol>
+          <li>Ouvrez Kueline et cliquez sur l'icône téléphone.</li>
+          <li>Scannez le QR code. Rien à installer sur le téléphone.</li>
+          <li>Consultez vos réponses, en grand.</li>
+        </ol>
+        <p class="note">Le téléphone et le PC doivent être sur le même Wi‑Fi, un réseau de confiance : les réponses passent de l'un à l'autre sans quitter ce réseau.</p>
+        <p class="note store-seul">Disponible avec l'installateur classique (.exe). La version du Microsoft Store suivra.</p>
+      </div>
+      <figure class="duo" role="img" aria-label="Sur l'ordinateur, une cliente pose une question en réunion. Sur le téléphone posé devant, la question et la réponse à dire.">
+        <div class="portable" aria-hidden="true">
+          <div class="portable-ecran"><img src="pub.webp?v=db9e113f" width="1280" height="720" loading="lazy" alt=""><p lang="fr"><b>Claire</b>Si je relance le paiement, comment éviter un double débit&nbsp;?</p></div>
+          <div class="portable-base"></div>
+        </div>
+        <div class="telephone" lang="fr" aria-hidden="true">
+          <p class="etat"><i></i>À l'écoute</p>
+          <p class="tel-question">Si je relance le paiement, comment éviter un double débit&nbsp;?</p>
+          <p class="tel-dire">Chaque paiement porte une référence unique. Relancé avec la même, il n'est débité qu'une fois.</p>
+          <p class="tel-suite">1. Créez la référence avant le premier appel.</p>
+          <p class="tel-suite">2. Réutilisez-la à chaque tentative.</p>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="large fonctions" id="fonctions" aria-labelledby="titreFonctions">
+    <h2 id="titreFonctions">Pensé pour une vraie conversation</h2>
+    <div class="fonction">
+      <div>
+        <h3>Eux et vous, chacun sa réponse</h3>
+        <p>Kueline écoute aussi votre micro. Quand vous lancez un sujet, il prépare la suite de votre explication dans une seconde colonne, sans effacer la réponse aux autres.</p>
+      </div>
+      <div class="vue"><img src="moi.webp?v=8f748791" width="1075" height="675" loading="lazy" alt="Deux colonnes : la question des autres à gauche, repliée, et à droite la suite à dire sur Kafka."></div>
+    </div>
+    <ul class="petits">
+      <li><h3>Il suit le fil</h3><p>Après une question sur le budget, « et pour le trimestre prochain ? » parle bien du budget.</p></li>
+      <li><h3>Il a mal entendu ?</h3><p>Corrigez la question en la tapant. La réponse repart aussitôt.</p></li>
+      <li><h3>Un mot inconnu ?</h3><p>Sélectionnez-le dans la transcription : Kueline l'explique.</p></li>
+      <li><h3>Au clavier</h3><p>F9 pour répondre à la dernière question, Échap pour arrêter.</p></li>
+    </ul>
+    <!-- Emplacement de la vidéo tournée avec l'application : remplacer demo.mp4 et demo.webp, puis la légende et le bloc VideoObject en haut de page. -->
+    <figure class="ecran" aria-labelledby="titreDemo">
+      <h3 id="titreDemo">Une question en réunion, en 30 secondes</h3>
+      <p class="discret" id="resumeDemo">Une cliente demande comment éviter un double débit quand un paiement est relancé. Kueline écoute, puis écrit une phrase à dire et trois points clés. Un clic sur « Plus simple » reformule la réponse.</p>
+      <video id="demo" src="demo.mp4?v=72ecb7f0" poster="demo.webp?v=f29468cc" width="1280" height="720" muted loop playsinline controls preload="none" aria-describedby="resumeDemo"></video>
+      <figcaption>Film de démonstration, sans le son. Les écrans sont mis en scène.</figcaption>
+    </figure>
+  </section>
+
+  <section class="large confidentialite" id="confidentialite" aria-labelledby="titreConf">
+    <h2 id="titreConf">Le son ne quitte jamais votre PC</h2>
+    <p class="intro">Seul le texte nécessaire à la réponse en sort. Voici son trajet exact.</p>
+    <ol class="trajet">
+      <li class="chez-vous">
+        <svg viewBox="0 0 120 72" aria-hidden="true"><rect x="22" y="6" width="76" height="50" rx="6"/><path d="M12 64h96"/><path class="vif" d="M35 31v0M42 25v12M49 19v24M56 27v8"/><path d="M68 25h18M68 31h18M68 37h11"/></svg>
+        <h3>Votre ordinateur</h3>
+        <p class="garde">Le son est transcrit ici</p>
+        <p>Il n'est ni envoyé ni enregistré. La transcription complète s'efface quand vous fermez Kueline.</p>
+      </li>
+      <li data-lien="texte seulement">
+        <svg viewBox="0 0 120 72" aria-hidden="true"><rect x="28" y="10" width="64" height="22" rx="6"/><rect x="28" y="40" width="64" height="22" rx="6"/><path class="vif" d="M39 21v0M39 51v0"/><path d="M50 21h30M50 51h30"/></svg>
+        <h3>Serveur Kueline</h3>
+        <p class="garde">Ne garde pas vos phrases</p>
+        <p>Il reçoit les dernières phrases, la question et le contexte que vous avez écrit, le temps de les passer à l'IA.</p>
+      </li>
+      <li data-lien="texte seulement">
+        <svg viewBox="0 0 120 72" aria-hidden="true"><path d="M26 12h68a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6H56L42 63V52H26a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z"/><path class="vif" d="M34 27h38"/><path d="M34 38h50"/></svg>
+        <h3>L'IA (Groq, États-Unis)</h3>
+        <p class="garde">Écrit la réponse</p>
+        <p>Elle reçoit ce texte, jamais le son. Groq applique ses propres règles de conservation. <a href="confidentialite.html">Tous les détails</a></p>
+      </li>
+    </ol>
+    <ul class="petits garanties">
+      <li><h3>Aucun robot dans l'appel</h3><p>Kueline écoute le son de votre PC. Personne ne s'ajoute à la réunion.</p></li>
+      <li><h3>Votre micro, si vous voulez</h3><p>Un bouton coupe l'écoute de votre voix. Teams, lui, vous entend toujours.</p></li>
+      <li><h3>Une pause à tout moment</h3><p>En pause, Kueline n'écoute plus, et votre temps ne se décompte plus.</p></li>
+      <li><h3>Un compte que vous supprimez vous-même</h3><p>Nous gardons votre e-mail, votre nom et votre photo Google, votre temps d'écoute et le nombre de réponses. Et votre avis, si vous en laissez un. Tout s'efface depuis « Mon compte ».</p></li>
+    </ul>
+    <p class="note">Kueline transcrit aussi les autres : prévenez les participants. Et si votre entreprise interdit d'envoyer le texte d'une réunion à un service externe, n'utilisez pas Kueline dans cette réunion.</p>
+  </section>
+
+  <section class="large installer" id="installer" aria-labelledby="titreInstaller">
+    <h2 id="titreInstaller">Prêt avant votre prochaine réunion</h2>
+    <ol class="marches">
+      <li>
+        <svg viewBox="0 0 160 96" aria-hidden="true"><rect x="20" y="14" width="120" height="68" rx="10"/><circle cx="80" cy="36" r="9"/><path class="fond" d="M46 56h68a8 8 0 0 1 0 16H46a8 8 0 0 1 0-16z"/><path class="vif" d="M70 64h20"/></svg>
+        <h3>Connectez-vous avec Google</h3><p>Le téléchargement commence juste après.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 160 96" aria-hidden="true"><rect x="20" y="14" width="120" height="68" rx="10"/><path d="M20 30h120M30 22h0M37 22h0"/><path class="fond" d="M38 57h84"/><path class="vif epais" d="M38 57h52"/><path d="M38 44h34"/></svg>
+        <h3>Installez Kueline</h3><p><span class="store-seul">Ouvrez « Kueline Installer.exe », puis cliquez sur « Installer ».</span><span class="sans-store">Ouvrez KuelineSetup.exe, puis Suivant, Installer, Terminer.</span></p>
+      </li>
+      <li>
+        <svg viewBox="0 0 160 96" aria-hidden="true"><rect x="16" y="14" width="128" height="26" rx="13"/><circle class="point" cx="34" cy="27" r="4"/><path d="M46 27h30"/><path class="vif" d="M112 27v0M118 23v8M124 20v14M130 25v4"/><rect x="16" y="48" width="128" height="34" rx="10"/><path d="M30 60h84M30 70h56"/></svg>
+        <h3>Lancez votre première réunion</h3><p>Connectez-vous dans Kueline avec le même compte, puis ouvrez Teams, Meet ou Zoom comme d'habitude.</p>
+      </li>
+    </ol>
+    <div class="boutons"><a class="bouton principal telecharger" href="#telecharger"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10"/></svg>Télécharger pour Windows</a></div>
+    <dl class="fiche">
+      <div><dt>Système</dt><dd class="systemes">Windows 10 ou 11</dd></div>
+      <div><dt>Installateur</dt><dd><span class="store-seul">Environ 120 Mo</span><span class="sans-store">Environ 60 Mo</span></dd></div>
+      <div><dt>Premier lancement</dt><dd>Environ 500 Mo à télécharger une seule fois, pour la transcription. Davantage avec une carte graphique NVIDIA.</dd></div>
+    </dl>
+    <p class="note signature sans-store">Kueline n'a pas encore de signature Windows. Si « Windows a protégé votre ordinateur » s'affiche, cliquez sur « Informations complémentaires », puis « Exécuter quand même ».</p>
+    <details class="store-seul"><summary>Vous préférez l'installateur classique ?</summary><p>Il a toujours la dernière version, mais pas encore de signature Windows. Si « Windows a protégé votre ordinateur » s'affiche, cliquez sur « Informations complémentaires », puis « Exécuter quand même ». <a class="lien-exe" href="#telecharger" hidden>Télécharger KuelineSetup.exe</a></p></details>
+  </section>
+
+  <section class="tarifs-bande beta-seul" id="beta" aria-labelledby="titreBeta">
+    <div class="large">
+      <h2 id="titreBeta">Gratuit pendant la bêta</h2>
+      <p class="intro">Rien n'est encore en vente. Les deux offres payantes sont à l'étude : dites-nous laquelle vous prendriez, sans engagement. Les prix peuvent encore changer.</p>
+      <div class="tarifs">
+        <div class="tarif-offre ouverte">
+          <h3>Gratuit</h3>
+          <p class="etat-offre">Disponible maintenant</p>
+          <p class="montant">0&nbsp;€</p>
+          <ul><li><b class="credit">Temps d'écoute offert</b>, une fois par compte</li><li class="credit-reponses" hidden></li><li>Toutes les fonctionnalités</li><li>Sans carte bancaire</li></ul>
+          <a class="bouton principal telecharger" href="#telecharger">Télécharger</a>
+        </div>
+        <div class="tarif-offre">
+          <h3>Essentiel</h3>
+          <p class="etat-offre">À l'étude</p>
+          <p class="montant">9,90&nbsp;€ <span>par mois, ou 99&nbsp;€ par an</span></p>
+          <ul><li>10 heures d'écoute par mois</li><li>1 000 réponses par mois</li></ul>
+          <button type="button" class="vote" data-offre="essentiel">Je choisirais celle-ci</button>
+        </div>
+        <div class="tarif-offre">
+          <h3>Pro</h3>
+          <p class="etat-offre">À l'étude</p>
+          <p class="montant">19,90&nbsp;€ <span>par mois, ou 199&nbsp;€ par an</span></p>
+          <ul><li>30 heures d'écoute par mois</li><li>3 000 réponses par mois</li></ul>
+          <button type="button" class="vote" data-offre="pro">Je choisirais celle-ci</button>
+        </div>
+      </div>
+      <p id="merciOffre" class="note" role="status"></p>
+      <p class="retours">Un bug, une réponse ratée, une idée ? Chaque message est lu. <a class="contact" hidden>Écrire au support</a></p>
+    </div>
+  </section>
+
+  <section class="large prix payant" id="prix" aria-labelledby="titrePrix">
+    <h2 id="titrePrix">Un prix simple</h2>
+    <div class="offres">
+      <div class="offre">
+        <h3>Essai</h3>
+        <p class="montant">Gratuit</p>
+        <ul><li>3 minutes d'écoute</li><li>Toutes les fonctions</li><li>Le temps s'arrête en pause</li><li>Sans carte bancaire</li></ul>
+        <a class="bouton telecharger" href="#telecharger">Télécharger</a>
+      </div>
+      <div class="offre forte">
+        <h3>Abonnement</h3>
+        <p class="montant"><span class="tarif">10&nbsp;€</span> <span>par mois</span></p>
+        <ul><li><span class="heures">10&nbsp;h</span> d'écoute par mois, remises à zéro à chaque date d'abonnement</li><li>Temps restant affiché dans l'app, alerte à 80&nbsp;%</li><li>Sans engagement</li><li>Résiliation en ligne, accès jusqu'à la fin du mois payé</li></ul>
+        <button id="abonnerPrix" type="button" class="principal">S'abonner</button>
+        <p class="accord">En continuant, vous acceptez les <a href="conditions.html">conditions d'utilisation</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="large mac" id="mac" aria-labelledby="titreMac" hidden>
+    <h2 id="titreMac">Installer sur Mac</h2>
+    <p>Pour les Mac à puce Apple (M1 ou plus récent), avec macOS 14.4 ou plus. Rien d'autre à installer.</p>
+    <ol class="etapes-mac">
+      <li><b>Téléchargez Kueline</b> et ouvrez <code>Kueline.dmg</code>. Dans la fenêtre qui s'ouvre, glissez Kueline sur le dossier Applications.</li>
+      <li><b>Premier lancement.</b> macOS dit qu'il ne peut pas vérifier l'app, car elle n'est pas encore signée par Apple. Cliquez sur « OK », ouvrez Réglages Système &gt; Confidentialité et sécurité, puis « Ouvrir quand même » en bas de la page. Confirmez.</li>
+      <li><b>Autorisez le micro</b> quand Kueline le demande : il entend ce que vous dites.</li>
+      <li><b>Autorisez l'audio du système</b> quand Kueline le demande : il entend la réunion (Teams, Meet, Zoom), sans rien changer à votre son.</li>
+    </ol>
+    <p class="note">Kueline n'entend pas la réunion ? Ouvrez Réglages Système &gt; Confidentialité et sécurité &gt; « Enregistrement de l'écran et de l'audio système », activez Kueline, puis relancez-le.</p>
+    <details class="ancien-mac"><summary>Mac plus ancien (macOS 12 ou 13)</summary>
+      <p>macOS 12 et 13 ne savent pas donner le son de la réunion à une app. Installez une fois BlackHole, un câble audio virtuel gratuit :</p>
+      <ol class="etapes-mac">
+        <li><b>Installez BlackHole 2ch</b> depuis <a href="https://existential.audio/blackhole/" rel="noopener">existential.audio/blackhole</a>, ou avec Homebrew : <code>brew install blackhole-2ch</code>.</li>
+        <li><b>Créez une sortie multiple.</b> Ouvrez « Configuration audio et MIDI » (Applications &gt; Utilitaires). Cliquez sur « + », puis « Créer un périphérique à sorties multiples ». Cochez d'abord vos écouteurs ou haut-parleurs, puis BlackHole 2ch.</li>
+        <li><b>Choisissez-la dans Teams</b> (ou Meet, Zoom) comme haut-parleur, ou comme sortie du Mac dans Réglages Système &gt; Son.</li>
+      </ol>
+      <p class="note">Le volume d'une sortie multiple ne se règle pas depuis la barre des menus : réglez-le dans Teams.</p>
+    </details>
+  </section>
+
+  <section class="large questions" id="questions" aria-labelledby="titreQuestions">
+    <h2 id="titreQuestions">Questions</h2>
+    <details><summary>Comment ça s'installe ?</summary><p><span class="store-seul">Sur Windows, cliquez sur « Télécharger pour Windows », connectez-vous avec Google et ouvrez « Kueline Installer.exe » : ce petit installateur est signé par Microsoft. Cliquez sur « Installer » ; Kueline s'installe, s'ouvre et se met à jour tout seul. Vous préférez l'installateur classique ? Prenez « Autre installateur (.exe) » : l'assistant vous guide (Suivant, Installer, Terminer), et Windows peut d'abord afficher « Windows a protégé votre ordinateur » ; cliquez alors sur « Informations complémentaires », puis « Exécuter quand même ».</span><span class="sans-store">Sur Windows, téléchargez KuelineSetup.exe et ouvrez-le : l'assistant d'installation vous guide (Suivant, Installer, Terminer), sans droits d'administrateur, puis Kueline s'ouvre. Windows peut d'abord afficher « Windows a protégé votre ordinateur » car l'application n'est pas encore signée : cliquez sur « Informations complémentaires », puis « Exécuter quand même ».</span> Kueline est ensuite dans le menu Démarrer, et se désinstalle depuis Paramètres &gt; Applications. Connectez-vous avec Google dans l'application.<span class="mac-seul"> Sur Mac, suivez les étapes « <a href="#mac">Installer sur Mac</a> ».</span></p></details>
+    <details><summary>Quel ordinateur faut-il ?</summary><p><span class="systemes">Windows 10 ou 11</span> et une connexion internet. Au premier lancement, Kueline télécharge son modèle de transcription. Il est plus rapide avec une carte graphique NVIDIA.</p></details>
+    <details><summary>Faut-il prévenir les participants ?</summary><p>Oui. Kueline transcrit ce que disent les autres : demandez leur accord, et respectez les règles de votre entreprise ou de l'examen que vous passez.</p></details>
+    <details><summary>Pour quels métiers ?</summary><p>Vente, produit, marketing, développement, gestion de projet, finance, RH et management. Choisissez « Toutes les réunions » si vos sujets varient. Le domaine se change dans les réglages de l'application, et la réponse s'adapte aussitôt.</p></details>
+    <details><summary>Les réponses sont-elles toujours justes ?</summary><p>Non. Une IA peut se tromper ou mal entendre un mot. Relisez avant de parler, surtout pour un chiffre ou une décision.</p></details>
+    <details><summary>Ça marche en anglais ?</summary><p>Kueline est réglé pour les réunions en français. Les mots anglais du métier (roadmap, pipeline, KPI, Kubernetes…) sont bien compris.</p></details>
+    <details class="payant"><summary>Que se passe-t-il si j'utilise toutes mes heures ?</summary><p>L'application vous prévient quand 80&nbsp;% de vos heures du mois sont utilisées. À 100&nbsp;%, l'écoute s'arrête et l'application indique la date où vos heures reviennent : à chaque date anniversaire de votre abonnement. Seul le temps d'écoute compte, pas le nombre de réunions, et le temps en pause ne compte pas.</p></details>
+    <details class="beta-seul"><summary>Combien coûte Kueline ?</summary><p>Rien pendant la bêta. Si une offre payante arrive un jour, vous serez prévenu avant, et rien ne sera débité sans votre accord.</p></details>
+    <details class="beta-seul"><summary>J'ai utilisé tout mon temps offert, que faire ?</summary><p>Écrivez au support depuis l'application ou depuis « Mon compte » : nous pouvons vous offrir du temps en plus pendant la bêta.</p></details>
+    <details><summary>Comment supprimer mon compte ?</summary><p>Connectez-vous, cliquez sur votre photo en haut de la page, puis « Mon compte » et « Supprimer mon compte ». Votre compte et votre usage sont effacés tout de suite, et un abonnement en cours s'arrête.</p></details>
+    <details class="payant"><summary>Comment résilier ?</summary><p>Connectez-vous ici ou dans les réglages de l'application, puis « Gérer l'abonnement ». L'accès reste ouvert jusqu'à la fin du mois payé.</p></details>
+  </section>
+
+  <section class="final" id="telecharger" aria-labelledby="titreFinal">
+    <div class="large">
+      <h2 id="titreFinal">Prêt pour votre prochaine réunion ?</h2>
+      <p class="payant">3 minutes gratuites. Ensuite, <span class="tarif">10&nbsp;€</span> par mois pour <span class="heures">10&nbsp;h</span> d'écoute, sans engagement.</p>
+      <p class="beta-seul"><span class="credit">Temps d'écoute offert</span>, sans carte bancaire.</p>
+      <div class="boutons centre">
+        <a class="bouton clair telecharger" id="lienExe" href="#telecharger"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10"/></svg>Pour Windows</a>
+        <a class="bouton clair telecharger-mac" href="#mac" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10"/></svg>Pour Mac</a>
+      </div>
+      <p class="note"><span class="systemes">Windows 10 ou 11</span>, <span class="store-seul">environ 120 Mo</span><span class="sans-store">environ 60 Mo</span>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="large pied">
+  <a class="marque" href="./"><img src="logo.svg?v=91b7a757" alt="" width="24" height="24">Kueline</a>
+  <nav aria-label="Informations"><a href="assistant-reunion-commercial.html">Commerciaux</a><a href="assistant-reunion-developpeur.html">Développeurs</a><a href="assistant-reunion-product-manager.html">Product managers</a><a href="assistant-reunion-chef-de-projet.html">Chefs de projet</a><a href="tarifs.html">Tarifs</a><a href="conditions.html">Conditions d'utilisation</a><a href="usages.html">Usages interdits</a><a href="remboursement.html">Remboursement</a><a href="confidentialite.html">Confidentialité</a><a href="mentions.html">Mentions légales</a><a class="contact" hidden></a></nav>
+</footer>
+<script src="config.js?v=cd035384"></script>
+<script src="contact.js?v=c7fae6e7"></script>
+<script src="mesure.js?v=9802fd79"></script>
+<script src="session.js?v=e5cd8c03"></script>
+<script src="telecharger.js?v=3af5b62a"></script>
+<script src="site.js?v=1fe6ea5e"></script>
+<script src="demo-fr.js?v=4c754384"></script>
+<script src="demo.js?v=1b741260"></script>
+<script src="video.js?v=e289119b"></script>
+</script>
+<script src="accueil.js?v=e6d7da0d"></script>
+</body>
+</html>
