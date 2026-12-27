@@ -1,0 +1,167 @@
+/* « Aurore » : l'accueil et les pages métiers. Les couleurs viennent de la scène du comparateur (vert doux, crème, pêche).
+   Le ciel (--ciel) et les titres à empattements sont définis dans style.css, partagés avec le compte et les pages légales. */
+.large { width: min(1280px, 100% - 48px); }
+.haut { background: transparent; backdrop-filter: none; }
+.haut.defile { background: rgb(255 255 255 / .93); backdrop-filter: blur(12px); }
+.barre nav a, .langue { color: var(--encre); padding: 10px 0; }
+h2 { font-size: clamp(32px, 3.9vw, 54px); line-height: 1.08; }
+section { scroll-margin-top: -16px; }  /* les sections ont déjà leur propre marge haute */
+.suite { font-weight: 600; padding: 12px 0; }
+
+/* bandes pleine largeur derrière un contenu centré */
+.ciel, .metier-tete, .confidentialite { position: relative; }
+.ciel::before, .metier-tete::before, .confidentialite::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); }
+.ciel::before, .metier-tete::before { top: -68px; background: var(--ciel); }
+
+.faits { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 16px; color: #22342a; }
+.faits li { position: relative; padding-left: 26px; }
+.faits li::before { content: ""; position: absolute; left: 2px; top: .5em; width: 12px; height: 7px; border: solid currentColor; border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+.avec { padding-top: 32px; }
+figcaption { font-size: 14px; color: var(--pale); margin-top: 14px; }
+
+/* --- premier écran : la promesse à gauche, agir à droite, la démo juste dessous --- */
+.ouverture { width: min(1280px, 100% - 48px); margin-inline: auto; padding: clamp(28px, 3.4vw, 52px) 0 clamp(28px, 3vw, 44px); display: grid; grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr); gap: 28px clamp(32px, 5vw, 80px); align-items: end; }
+.ouverture h1 { font-size: clamp(34px, 4.4vw, 61px); line-height: 1.04; max-width: none; }
+.ouverture h1 span { display: block; text-wrap: balance; }
+.ouverture .faits { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 24px; font-size: 15px; }
+.ouverture .faits li { display: flex; align-items: center; gap: 8px; padding: 0; } .ouverture .faits li::before { content: none; }
+.ouverture .faits svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ouverture .agir { display: grid; gap: 20px; }
+.ouverture .chapeau { color: #22342a; font-size: 18px; line-height: 1.5; text-wrap: pretty; }
+.ouverture .boutons { gap: 10px; } .ouverture .bouton { min-height: 52px; border-radius: 26px; }
+.ouverture .bouton:not(.principal) { background: rgb(255 255 255 / .72); } .ouverture .bouton:not(.principal):hover { background: #fff; }
+.bouton svg.plein { fill: currentColor; stroke-width: 1.2; width: 16px; }
+
+/* --- ce que Kueline entend --- */
+.compatible { padding: clamp(40px, 4.4vw, 64px) 0 0; text-align: center; }
+.compatible h2 { font-weight: 400; line-height: 1.5; font-family: inherit; letter-spacing: 0; font-size: 17px; color: var(--gris); }
+.compatible ul { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px clamp(28px, 4.6vw, 68px); font: 400 clamp(21px, 2vw, 27px)/1.3 var(--serif); letter-spacing: -.02em; color: var(--sapin); }
+
+/* --- téléphone, sur crème --- */
+.fonctions, .questions { padding-top: clamp(68px, 7.4vw, 108px); }
+.telephone-bande { margin-top: clamp(68px, 7.4vw, 108px); padding-block: clamp(64px, 7vw, 104px); background: #fbf6ec; overflow: hidden; }
+.telephone-bande > .large { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px clamp(40px, 6vw, 96px); align-items: center; }
+.tel-texte > p { color: var(--gris); font-size: 18px; margin-top: 20px; } .tel-texte > .note { font-size: 15px; margin-top: 16px; }
+.tel-texte ol { counter-reset: n; list-style: none; margin: 28px 0 0; padding: 0; border-top: 1px solid #e6dcc9; }
+.tel-texte ol li { counter-increment: n; display: grid; grid-template-columns: 32px 1fr; align-items: baseline; padding: 12px 0; border-bottom: 1px solid #e6dcc9; }
+.tel-texte ol li::before { content: counter(n); font: 400 22px/1 var(--serif); color: var(--sapin); }
+.duo { position: relative; margin: 0; padding: 0 9% 5% 0; }
+.portable-ecran { position: relative; border: 10px solid #17191b; border-bottom-width: 12px; border-radius: 16px 16px 0 0; background: #17191b; overflow: hidden; container-type: inline-size; }
+.portable-ecran img { display: block; width: 100%; }
+.portable-ecran p { position: absolute; left: 3%; bottom: 15%; width: 62%; max-width: none; padding: 1.5cqw 2.2cqw; border-radius: 1cqw; background: #191a1e; color: #fff; font-size: 2.35cqw; line-height: 1.32; text-wrap: balance; } .portable-ecran b { display: block; font-size: .86em; }
+.portable-base { height: 14px; margin: 0 -4%; border-radius: 2px 2px 14px 14px; background: linear-gradient(#d9d5cc, #b3aea3); box-shadow: 0 26px 30px -18px rgb(90 45 20 / .45); }
+.duo .telephone { position: absolute; right: 0; bottom: 0; width: clamp(196px, 36%, 250px); }
+
+/* --- fonctions --- */
+.fonctions > h2, .confidentialite > h2, .installer > h2, .prix > h2, .questions > h2 { text-align: center; margin-inline: auto; }
+.ecran { margin: clamp(56px, 7vw, 96px) auto 0; max-width: 960px; text-align: center; } .ecran figcaption { margin-inline: auto; }
+.ecran h3 { font: 400 clamp(26px, 2.6vw, 34px)/1.15 var(--serif); letter-spacing: -.02em; color: var(--sapin); margin-bottom: 24px; }
+.ecran video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 20px; background: #f5e1cc; box-shadow: 0 32px 52px -36px rgb(90 45 20 / .5); }
+.fonction { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 32px clamp(40px, 6vw, 88px); padding: 0 0 clamp(20px, 3vw, 40px); border: 0; }
+.fonction > div:first-child { order: 2; }
+.fonction h3 { font: 400 clamp(32px, 3.7vw, 52px)/1.06 var(--serif); letter-spacing: -.03em; color: var(--sapin); }
+.fonction p { font-size: 18px; margin-top: 16px; } .fonction .note { font-size: 15px; }
+.vue { background: var(--ciel); border-radius: 24px; padding: clamp(24px, 3.4vw, 48px); overflow: hidden; }
+.vue img { display: block; padding: 0; background: none; border-radius: 20px; filter: drop-shadow(0 28px 32px rgb(90 45 20 / .28)); }
+.telephone { background: #fff; border: 8px solid #101112; border-radius: 34px; padding-bottom: 14px; box-shadow: 0 24px 40px -18px rgb(90 45 20 / .5); }
+.telephone p { margin: 0; padding: 0 16px 10px; font-size: 13.5px; line-height: 1.45; color: var(--encre); }
+.telephone .etat { display: flex; align-items: center; gap: 8px; padding: 13px 16px 10px; margin-bottom: 14px; border-bottom: 1px solid var(--filet); font-size: 13px; color: var(--gris); }
+.telephone i { width: 8px; height: 8px; border-radius: 50%; background: var(--vert-point); }
+.telephone .tel-question { font-weight: 600; color: #1a73d9; } .telephone .tel-dire { font-size: 18px; line-height: 1.32; font-weight: 600; letter-spacing: -.01em; }
+.petits { gap: 32px clamp(32px, 4vw, 56px); padding-top: clamp(40px, 5vw, 64px); }
+.petits h3 { font-size: 18px; }
+
+/* --- confidentialité, sur pêche clair --- */
+.confidentialite { margin-top: clamp(68px, 7.4vw, 108px); padding-block: clamp(64px, 7vw, 104px); }
+.confidentialite::before { background: var(--peche); }
+.confidentialite > h2 { font-size: clamp(38px, 5.4vw, 76px); line-height: 1.02; max-width: 15ch; margin-bottom: 0; }
+.intro { margin: 20px auto 0; font-size: 19px; text-align: center; text-wrap: balance; color: var(--gris); }
+.trajet { margin-top: clamp(40px, 4.4vw, 64px); gap: 0; }
+.trajet li, .trajet .chez-vous { border: 0; border-radius: 0; padding: 0 clamp(18px, 2.6vw, 40px); background: none; }
+.trajet svg { display: block; height: 72px; margin: 0 auto 22px; }
+.confidentialite svg, .marches svg { fill: none; stroke: var(--sapin); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .confidentialite .vif, .marches .vif { stroke: #c2410c; stroke-width: 2.6; }
+.trajet { text-align: center; }
+/* le chemin entre deux étapes, avec ce qui y circule */
+.trajet li + li::before { content: attr(data-lien); top: 0; left: 0; width: 132px; height: auto; margin: 10px 0 0 -66px; padding-bottom: 12px; background: linear-gradient(#a5673f, #a5673f) bottom / 100% 1.5px no-repeat; font-size: 14px; line-height: 1.4; color: #6d3a17; text-align: center; }
+.trajet li + li::after { left: 58px; top: 38px; border-color: #a5673f; border-width: 1.5px 1.5px 0 0; }
+.trajet h3 { font: 400 27px/1.15 var(--serif); letter-spacing: -.02em; color: var(--sapin); }
+.trajet p { margin-inline: auto; max-width: 34ch; text-wrap: pretty; } .trajet .garde, .chez-vous .garde { color: var(--encre); margin-top: 6px; }
+.confidentialite p { color: #4a3a30; } .confidentialite .petits { border-color: #efcdb5; margin-top: clamp(44px, 5vw, 72px); padding-top: clamp(32px, 4vw, 48px); }
+.garanties { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.5fr); }
+.confidentialite .note { margin: 40px auto 0; text-align: center; max-width: 78ch; text-wrap: balance; }
+
+/* --- installation : trois étapes, dans l'ordre --- */
+.installer { padding-top: clamp(68px, 7.4vw, 108px); }
+.installer > .boutons { justify-content: center; } .installer > .boutons .bouton { min-height: 56px; padding: 0 28px; border-radius: 28px; font-size: 17px; }
+.marches { list-style: none; margin: clamp(36px, 4vw, 56px) 0 44px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px clamp(32px, 4vw, 56px); text-align: center; }
+.marches p { color: var(--gris); margin: 8px auto 0; max-width: 40ch; }
+.marches h3 { font: 400 27px/1.15 var(--serif); letter-spacing: -.02em; color: var(--sapin); }
+.marches svg { display: block; width: 160px; height: 96px; margin: 0 auto 18px; stroke: #6c8476; } .marches .fond { stroke: none; fill: var(--peche); } .marches path.fond:not([d*=z]) { stroke: var(--peche); stroke-width: 8; } .marches .epais { stroke-width: 8; stroke: #ffb48a; } .marches .point { fill: var(--vert-point); stroke: none; }
+.signature { max-width: 76ch; margin: 28px auto 0; padding-top: 24px; border-top: 1px solid var(--filet); text-align: center; text-wrap: balance; }
+.fiche { margin: 52px 0 28px; padding-top: 28px; border-top: 1px solid var(--filet); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px clamp(32px, 4vw, 56px); }
+.fiche dt { font-weight: 600; } .fiche dd { margin: 4px 0 0; color: var(--gris); font-size: 16px; }
+
+/* --- tarifs, sur crème : un seul tableau, l'offre ouverte ressort --- */
+.tarifs-bande { margin-top: clamp(68px, 7.4vw, 108px); padding-block: clamp(64px, 7vw, 104px); background: #fbf6ec; }
+.tarifs-bande h2 { text-align: center; } .tarifs-bande .intro { max-width: 64ch; font-size: 18px; }
+.tarifs { max-width: 1080px; margin: clamp(32px, 4vw, 52px) auto 0; display: grid; grid-template-columns: 1.15fr 1fr 1fr; background: #fff; border: 1px solid #e6dcc9; border-radius: 24px; overflow: hidden; }
+.page-tarifs { padding-bottom: 0; } .page-tarifs + .large .tarifs { max-width: none; margin-top: 28px; } .page-tarifs + .large + .texte { padding-top: 24px; }
+.tarif-offre { display: flex; flex-direction: column; padding: clamp(24px, 2.6vw, 36px); } .tarif-offre + .tarif-offre { border-left: 1px solid #e6dcc9; }
+.tarif-offre.ouverte { background: var(--peche); }
+.tarif-offre h3 { font-size: 19px; } .etat-offre { font-size: 15px; color: var(--gris); margin-top: 2px; } .ouverte .etat-offre { color: #4a3a30; }
+.tarif-offre .montant { margin-top: 22px; font-size: 46px; } .tarif-offre .montant span:not(.tarif) { display: block; margin-top: 8px; font-size: 16px; line-height: 1.4; }
+.tarif-offre ul { list-style: none; margin: 20px 0 28px; padding: 0; display: grid; gap: 8px; align-content: start; flex: 1; font-size: 16px; } .ouverte .bouton { align-self: stretch; }
+.vote { background: #fff; box-shadow: inset 0 0 0 1px #b9c2bb; } .vote:hover { background: var(--champ); }
+.tarifs-bande #merciOffre, .retours { margin: 20px auto 0; text-align: center; } #merciOffre:empty { display: none; } .retours { color: var(--gris); max-width: none; }
+
+/* --- questions, fin --- */
+.prix.large { width: min(1000px, 100% - 48px); } .questions.large, .mac.large { width: min(860px, 100% - 48px); }
+.offre { border-radius: 28px; } .offre.forte { background: var(--peche); border: 1px solid transparent; } .offre.forte li, .offre.forte h3 { color: #4a3a30; }
+.montant { font: 400 clamp(44px, 5vw, 60px)/1 var(--serif); letter-spacing: -.03em; color: var(--sapin); } .montant span:not(.tarif) { font-size: 19px; }
+.final { background: var(--ciel); color: var(--sapin); padding: clamp(72px, 8vw, 120px) 0; }
+.final h2 { font-size: clamp(40px, 5.4vw, 76px); line-height: 1; max-width: 15ch; } .final p, .final .note { color: #22342a; }
+.final .bouton, .final .bouton:hover { min-height: 58px; padding: 0 30px; border-radius: 29px; font-size: 17px; background: var(--sapin); color: #fff; } .final .bouton:hover { background: var(--sapin-clair); }
+
+/* --- pages métiers --- */
+.metier h1 { font-size: clamp(40px, 6vw, 88px); line-height: 1.02; max-width: 17ch; }
+.metier-tete { padding: clamp(40px, 6vw, 88px) 0 clamp(48px, 6vw, 88px); display: grid; gap: 24px; justify-items: center; text-align: center; }
+.metier-tete .chapeau { color: #22342a; max-width: 58ch; } .metier-tete .bouton { min-height: 56px; padding: 0 28px; border-radius: 28px; font-size: 17px; } .metier-tete .boutons { justify-content: center; gap: 10px 24px; }
+.metier-tete .faits { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 32px; text-align: left; }
+.metier section { padding-top: clamp(72px, 9vw, 128px); } .metier section h2 { font-size: clamp(32px, 4.2vw, 58px); max-width: 20ch; }
+.echanges { list-style: none; margin: clamp(32px, 4vw, 56px) 0 28px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 5vw, 72px) clamp(32px, 6vw, 88px); }
+.echanges li { display: grid; gap: 12px; align-content: start; }
+.echanges .demande { color: var(--gris); font-size: 18px; } .echanges .souffle { font: 400 clamp(27px, 2.8vw, 40px)/1.14 var(--serif); letter-spacing: -.025em; color: var(--sapin); text-wrap: balance; } .echanges .pourquoi { color: var(--gris); font-size: 16px; }
+.metier .colonnes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px clamp(32px, 6vw, 88px); margin-top: clamp(28px, 4vw, 48px); } .metier .colonnes h3 { margin-bottom: 8px; } .metier .colonnes p { color: var(--gris); }
+.autres { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 20px; max-width: none; }
+
+/* --- apparitions, une seule fois (accueil.js) --- */
+.arrive { opacity: 0; translate: 0 14px; transition: opacity .3s ease-out, translate .3s ease-out; } .arrive.vu { opacity: 1; translate: none; }
+.arrive .portable-ecran p, .duo.arrive .telephone > p:not(.etat) { opacity: 0; transition: opacity .3s; }
+.arrive.vu .portable-ecran p, .duo.arrive.vu .telephone > p:not(.etat) { opacity: 1; }
+.duo.vu .portable-ecran p { transition-delay: .4s; } .duo.vu .tel-question { transition-delay: 1s; } .duo.vu .tel-dire { transition-delay: 1.5s; } .duo.vu .tel-suite { transition-delay: 1.9s; }
+
+/* écran ultralarge : tout grandit ensemble, sinon la page flotte au milieu */
+@media (min-width: 2400px) { html { overflow-x: clip; } body { zoom: 1.25; } }
+@media (max-width: 1080px) {
+  .ouverture { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .ouverture .promesse, .ouverture .agir { display: contents; } .ouverture .chapeau { font-size: 19px; } .ouverture .faits { order: 1; margin-top: 4px; }  /* la promesse, agir, puis les conditions */
+  .telephone-bande > .large { grid-template-columns: minmax(0, 1fr); } .duo { max-width: 680px; width: 100%; margin-inline: auto; }
+  .garanties { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .large, .ouverture, .questions.large, .prix.large, .mac.large { width: calc(100% - 40px); }
+  .marches, .fiche, .echanges, .metier .colonnes, .fonction, .tarifs { grid-template-columns: minmax(0, 1fr); }
+  .fonction > div:first-child { order: 0; }
+  .tarif-offre + .tarif-offre { border-left: 0; border-top: 1px solid #e6dcc9; }
+  .trajet { gap: 84px; }
+  .trajet li + li::before { left: 50%; top: -66px; width: auto; height: 46px; margin: 0; padding: 12px 0 0 14px; white-space: nowrap; background: linear-gradient(#a5673f, #a5673f) left / 1.5px 100% no-repeat; }
+  .trajet li + li::after { left: calc(50% - 3.5px); top: -28px; }
+}
+@media (max-width: 640px) {
+  .ecran { display: none; }  /* le texte de la vidéo serait illisible */
+  .vue { padding: 22px 0 22px 22px; } .vue img { width: 560px; max-width: none; }  /* recadrée sur la réponse, lisible */
+  .garanties { grid-template-columns: minmax(0, 1fr); }
+  .ouverture .faits { gap: 6px 18px; }
+  .duo { padding: 0 0 190px; } .duo .telephone { width: 232px; right: 50%; translate: 50%; }
+  .metier-tete .bouton { width: 100%; } .metier-tete .boutons { width: 100%; } .metier-tete .faits { display: grid; justify-content: start; }
+}

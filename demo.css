@@ -1,0 +1,61 @@
+/* La simulation de l'accueil : la fenêtre de Kueline, en blanc comme au premier lancement (mesures reprises de page.html). */
+.essai { padding-bottom: clamp(48px, 5vw, 80px); scroll-margin-top: 84px; }
+.essai-tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; margin-bottom: 18px; }
+.essai h2 { font-size: clamp(22px, 2vw, 27px); line-height: 1.2; letter-spacing: -.02em; }
+.metiers { display: flex; flex-wrap: wrap; gap: 4px; }
+.metiers button { min-height: 40px; padding: 0 16px; font-size: 15px; background: none; }
+.metiers button:hover { background: rgb(255 255 255 / .5); }
+.metiers button[aria-pressed=true] { background: var(--sapin); color: #fff; }
+
+.simulation { --doux: #4d4d4d; --bord: #00000021; --voile: #0000000d; color: #0d0d0d; font-size: 15px; line-height: 1.5; }
+.simulation p { max-width: none; }
+.k-barre, .k-corps { background: #fff; border: 1px solid var(--bord); box-shadow: 0 28px 48px -36px rgb(90 45 20 / .55); }
+.k-barre { display: flex; align-items: center; gap: 10px; height: 60px; padding: 0 10px 0 22px; border-radius: 30px; margin-bottom: 8px; }
+.k-logo { width: 21px; height: 24px; flex: none; margin-right: 4px; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.k-statut { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.k-statut::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #16915a; transition: background .2s; }
+[data-etape=prepare] .k-statut::before { background: #b87d00; }
+.k-onde { display: flex; align-items: center; gap: 3px; height: 20px; margin-right: auto; padding-left: 4px; opacity: 0; transition: opacity .2s; }
+.k-onde i { width: 3px; height: 100%; border-radius: 2px; background: #16915a; scale: 1 .25; }
+[data-etape=ecoute] .k-onde { opacity: 1; } [data-etape=ecoute] .k-onde i { animation: k-onde .8s ease-in-out infinite alternate; }
+.k-onde i:nth-child(2) { animation-delay: -.3s !important; } .k-onde i:nth-child(3) { animation-delay: -.62s !important; } .k-onde i:nth-child(4) { animation-delay: -.15s !important; } .k-onde i:nth-child(5) { animation-delay: -.48s !important; }
+@keyframes k-onde { to { scale: 1 .95; } }
+.k-repondre, .k-repondre:hover { min-height: 42px; padding: 0 12px 0 18px; font-size: 15px; background: #0d0d0d; color: #fff; } .k-repondre:hover { background: #333; }
+.k-repondre kbd { font: 12px "Cascadia Mono", Consolas, monospace; padding: 2px 6px; border-radius: 6px; background: #ffffff2e; }
+.k-icone { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--doux); } .k-icone:hover { background: var(--voile); color: #0d0d0d; }
+.k-icone svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+.k-corps { display: grid; grid-template-columns: minmax(0, 1fr) 232px; border-radius: 26px; overflow: hidden; }
+.k-eux { display: flex; flex-direction: column; min-height: 400px; padding: 20px 26px 20px; }
+.k-voix { display: flex; align-items: center; gap: 8px; font-weight: 600; } .k-voix::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #1a73d9; }
+.k-moi { padding: 20px 22px; background: #0000000a; border-left: 1px solid var(--bord); color: var(--doux); } .k-moi .k-voix { color: #0d0d0d; margin-bottom: 6px; } .k-moi .k-voix::before { background: #d0670f; }
+.k-question { min-height: 1.5em; margin-top: 2px; color: var(--doux); }
+.k-detection { display: none; align-items: center; gap: 8px; margin-top: 14px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--bord); background: var(--voile); color: var(--doux); }
+.k-detection b { color: #b3261e; } .k-detection i { width: 8px; height: 8px; border-radius: 50%; background: #b3261e; }
+[data-etape=prepare] .k-detection { display: flex; }
+.k-reponse { flex: 1; margin-top: 14px; }
+[data-etape=ecoute] .k-reponse, [data-etape=prepare] .k-reponse, [data-etape=ecoute] .k-suites, [data-etape=prepare] .k-suites { visibility: hidden; }
+[data-etape=prepare] .k-reponse { display: none; } [data-etape=prepare] .k-suites { margin-top: auto; }
+.k-dire { font: 500 clamp(20px, 1.8vw, 24px)/1.36 var(--titre); letter-spacing: -.01em; max-width: 62ch !important; text-wrap: pretty; }
+.k-reponse > p:not(.k-dire) { margin-top: 14px; max-width: 74ch !important; font-size: 16px; }
+.k-reponse ol { list-style: none; counter-reset: k; margin: 14px 0 0; padding: 0; font-size: 16px; } .k-reponse li { counter-increment: k; position: relative; padding: 4px 0 4px 26px; } .k-reponse li::before { content: counter(k); position: absolute; left: 0; color: var(--doux); font-weight: 600; }
+.k-reponse li, .k-reponse > p, .k-reponse pre { transition: opacity .22s, translate .22s; } .k-reponse .attend { opacity: 0; translate: 0 5px; }
+.k-reponse pre { margin: 14px 0 0; padding: 14px 16px; border-radius: 10px; background: #0000000a; overflow: auto; font: 14px/1.55 "Cascadia Mono", Consolas, ui-monospace, monospace; } .k-reponse code { font: inherit; }
+.k-suites { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 18px; }
+.k-suites button { min-height: 38px; padding: 0 15px; font-size: 14.5px; font-weight: 400; background: var(--voile); color: #0d0d0d; } .k-suites button:hover { background: var(--bord); }
+.k-suites button[aria-pressed=true] { background: #0d0d0d; color: #fff; }
+
+.essai-pied { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin-top: 16px; }
+.essai-pied .note { color: #22342a; }
+.essai-commandes { display: flex; flex-wrap: wrap; gap: 8px; }
+.essai-commandes button { min-height: 44px; padding: 0 18px; font-size: 15px; background: rgb(255 255 255 / .72); } .essai-commandes button:hover { background: #fff; }
+.essai-commandes svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 960px) { .k-corps { grid-template-columns: minmax(0, 1fr); } .k-moi { display: none; } }
+@media (max-width: 640px) {
+  .metiers { flex-wrap: nowrap; overflow-x: auto; margin-inline: -20px; padding: 4px 20px; scrollbar-width: none; } .metiers button { flex: none; min-height: 44px; }
+  .k-barre { padding-left: 18px; gap: 8px; } .k-repondre, .k-onde { display: none; } .k-statut { margin-right: auto; }
+  .k-eux { min-height: 500px; padding: 18px 18px 18px; } .k-suites button { min-height: 44px; } .k-reponse pre { font-size: 12.5px; }
+  .essai-commandes { width: 100%; } .essai-commandes button { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .k-onde i { animation: none !important; } }

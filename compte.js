@@ -1,0 +1,203 @@
+// Page « Mon compte » : profil Google, abonnement, temps d'écoute, session et suppression. Aucun secret ici.
+"use strict";
+const $ = (id) => document.getElementById(id);
+const KS = window.KS, C = KS.C, t = KS.t;
+let compte = null;
+
+function dire(texte) { $("message").textContent = texte; $("message").hidden = !texte; }
+if (C.prix > 0) for (const e of document.querySelectorAll(".tarif"))
+  e.textContent = KS.prix(C.prix);
+if (C.installateurExe) for (const a of document.querySelectorAll(".lien-exe")) { a.hidden = false; a.href = KS.direct("exe"); }
+if (C.telechargement) for (const a of document.querySelectorAll(".telecharger")) a.href = KS.direct("windows"); // visible une fois connecté
+
+// arrivé ici par un bouton « Télécharger » : le téléchargement part tout seul une fois connecté
+const DEMANDE = "telecharger";
+function lancerTelechargement(c) {
+  const sorte = sessionStorage.getItem(DEMANDE); sessionStorage.removeItem(DEMANDE);
+  if (!sorte) return;
+  if (!/Windows/i.test(navigator.userAgent)) return dire(t("Votre compte est prêt. Ouvrez kueline.com sur votre PC Windows pour installer Kueline.", "Your account is ready. Open kueline.com on your Windows PC to install Kueline."));
+  KS.noter("telechargement");
+  $("apresTelechargement").hidden = false;
+  dire(t(`Connecté avec ${c.email}. Votre téléchargement commence. S'il ne démarre pas, cliquez sur « Télécharger pour Windows » plus bas.`,
+    `Signed in as ${c.email}. Your download is starting. If it doesn't, click “Download for Windows” below.`));
+  location.href = KS.direct(sorte);
+}
+
+function vue(nom) {
+  $("chargement").hidden = nom !== "chargement";
+  $("invite").hidden = nom !== "invite";
+  $("tableau").hidden = nom !== "tableau";
+}
+
+function remplir(c, p) {
+  compte = c;
+  p = p || { nom: "", photo: "", email: c.email, depuis: "" }; // profil Google indisponible : l'e-mail suffit
+  const euros = KS.prix(c.prix || C.prix || 1000);
+
+  // profil
+  $("photo").replaceChildren(KS.pastille(p, 88));
+  $("nom").textContent = p?.nom || KS.prenom(p) || t("Votre compte", "Your account");
+  $("adresse").textContent = c.email;
+  $("depuis").textContent = p?.depuis ? `${t("Membre depuis", "Member since")} ${new Date(p.depuis).toLocaleDateString(KS.LOC, { month: "long", year: "numeric" })}` : "";
+  document.title = `${p?.nom || t("Mon compte", "My account")} · Kueline`;
+
+  // statut
+  const essaiFini = !c.abonne && Math.round(c.reste) <= 0;
+  const beta = !!(c.beta || C.beta);
+  const [statut, classe] = c.bloque ? [t("Suspendu", "Suspended"), "rouge"] : beta && !c.abonne ? (essaiFini ? [t("Temps utilisé", "Time used up"), "gris"] : [t("Bêta", "Beta"), "bleu"]) : c.abonne ? (c.resilie ? [t("Résilié", "Cancelled"), "orange"] : [t("Abonné", "Subscribed"), "vert"])
+    : essaiFini ? [t("Essai terminé", "Trial ended"), "gris"] : [t("Essai gratuit", "Free trial"), "bleu"];
+  $("statut").textContent = statut; $("statut").className = "statut " + classe;
+
+  // abonnement
+  const jour = KS.date(c.fin);
+  $("titreAbonnement").textContent = beta && !c.abonne ? t("Offre", "Plan") : t("Abonnement", "Subscription");
+  if (beta && !c.abonne) {
+    $("formule").textContent = t("Bêta gratuite", "Free beta");
+    $("detailFormule").textContent = t("Kueline est gratuit pendant la bêta. Rien n'est jamais débité.", "Kueline is free during the beta. You are never charged.");
+  } else if (c.abonne) {
+    $("formule").textContent = t(`Kueline, ${euros} par mois`, `Kueline, ${euros} per month`);
+    $("detailFormule").textContent = c.resilie ? t(`Résilié : votre accès reste actif jusqu'au ${jour}, puis s'arrête sans autre paiement.`, `Cancelled: your access stays active until ${jour}, then ends with no further payment.`)
+      : t(`Prochain paiement de ${euros} le ${jour}. Sans engagement.`, `Next payment of ${euros} on ${jour}. Cancel anytime.`);
+  } else {
+    $("formule").textContent = t("Pas d'abonnement", "No subscription");
+    $("detailFormule").textContent = t(`${euros} par mois pour ${KS.duree(c.quota || 36000)} d'écoute, sans engagement.`, `${euros} per month for ${KS.duree(c.quota || 36000)} of listening, cancel anytime.`);
+  }
+  $("abonner").hidden = !!c.abonne || beta; $("gerer").hidden = !c.abonne; $("aideGerer").hidden = !c.abonne;
+
+  // temps d'écoute
+  let reste, total, titre, detail;
+  if (c.abonne && typeof c.reste_mois === "number") {
+    reste = Math.max(0, c.reste_mois); total = c.quota || 36000;
+    titre = reste > 0 ? t(`${KS.duree(reste)} restantes`, `${KS.duree(reste)} left`) : t("Heures du mois utilisées", "This month's hours are used up");
+    detail = (total - reste >= 60 ? t(`${KS.duree(total - reste)} utilisées sur ${KS.duree(total)}. `, `${KS.duree(total - reste)} used out of ${KS.duree(total)}. `) : t(`Rien d'utilisé sur vos ${KS.duree(total)} ce mois-ci. `, `None of your ${KS.duree(total)} used this month. `))
+      + (c.resilie ? t(`Votre accès s'arrête le ${jour}.`, `Your access ends on ${jour}.`) : t(`Vos heures reviennent le ${jour}.`, `Your hours renew on ${jour}.`));
+    if (c.alerte && reste > 0) detail += t(" Plus de 80 % de vos heures sont utilisées.", " More than 80% of your hours are used.");
+  } else if (beta) {
+    reste = Math.max(0, Math.round(c.reste || 0)); total = 0;
+    titre = reste > 0 ? t(`${KS.duree(reste)} restantes`, `${KS.duree(reste)} left`) : t("Temps offert utilisé", "Free time used up");
+    detail = reste > 0 ? t("Temps d'écoute offert pendant la bêta. Il ne baisse pas en pause.", "Free listening time during the beta. It doesn't go down while paused.")
+      : t("Besoin de plus ? Écrivez au support : nous pouvons vous offrir du temps en plus.", "Need more? Write to support: we can give you extra time.");
+  } else {
+    reste = Math.max(0, Math.round(c.reste || 0)); total = 180;
+    titre = reste > 0 ? `${Math.floor(reste / 60)} min ${String(reste % 60).padStart(2, "0")} s ${t("restantes", "left")}` : t("Essai terminé", "Trial ended");
+    detail = reste > 0 ? t("Votre essai gratuit : 3 minutes d'écoute, sans carte bancaire.", "Your free trial: 3 minutes of listening, no credit card.") : t("Abonnez-vous pour continuer à utiliser Kueline.", "Subscribe to keep using Kueline.");
+  }
+  $("resteEcoute").textContent = titre;
+  $("jauge").hidden = !total; // bêta : le temps offert varie d'un compte à l'autre, pas de jauge
+  const pct = total > 0 ? Math.round((reste / total) * 100) : 0;
+  $("jauge").setAttribute("aria-valuenow", String(pct));
+  $("jauge").setAttribute("aria-valuetext", t(`${KS.duree(reste)} restantes sur ${KS.duree(total)}`, `${KS.duree(reste)} left out of ${KS.duree(total)}`));
+  $("jaugePlein").style.width = pct + "%";
+  $("jauge").classList.toggle("basse", pct <= 20);
+  $("detailEcoute").textContent = detail;
+
+  // aide, administration, menu
+  const support = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.support || "") ? c.support : "";
+  $("ecrire").hidden = !support; if (support) $("ecrire").href = "mailto:" + support;
+  if (c.bloque) dire(`${t("Votre compte est suspendu.", "Your account is suspended.")} ${support ? t("Écrivez au support : ", "Write to support: ") + support : t("Contactez le support.", "Contact support.")}`);
+  $("ligneAdmin").hidden = !c.admin;
+  KS.menu($("menuCompte"), { compte: c, profil: p, surQuitter: deconnecte });
+}
+
+function deconnecte() { compte = null; document.title = t("Mon compte", "My account") + " · Kueline"; KS.menu($("menuCompte"), { compte: null }); dire(t("Vous êtes déconnecté.", "You are signed out.")); vue("invite"); }
+
+// ---------- avis : proposé après une vraie écoute, jamais publié sans l'accord coché ----------
+async function chargerAvis() {
+  $("carteAvis").hidden = true;
+  const r = await KS.appeler("avis").catch(() => null);
+  if (!r?.possible) return;
+  const a = r.avis;
+  $("avisNote").value = String(a?.note ?? ""); $("avisTexte").value = a?.texte ?? ""; $("avisSignature").value = a?.signature ?? ""; $("avisPubliable").checked = !!a?.publiable;
+  $("avisRetirer").hidden = !a; $("carteAvis").hidden = false;
+}
+$("avisEnvoyer").onclick = async (e) => {
+  const b = e.currentTarget, texte = $("avisTexte").value.trim();
+  if (!$("avisNote").value) { $("avisEtat").textContent = t("Choisissez une note.", "Choose a rating."); return $("avisNote").focus(); }
+  if (texte.length < 10) { $("avisEtat").textContent = t("Écrivez au moins quelques mots.", "Write at least a few words."); return $("avisTexte").focus(); }
+  b.disabled = true;
+  try {
+    await KS.appeler("avis_donner", { note: Number($("avisNote").value), texte, signature: $("avisSignature").value.trim(), publiable: $("avisPubliable").checked });
+    $("avisRetirer").hidden = false; $("avisEtat").textContent = t("Merci, votre avis est enregistré. Vous pouvez le modifier ou le retirer ici.", "Thank you, your review is saved. You can edit or remove it here.");
+  } catch { $("avisEtat").textContent = t("L'envoi n'a pas abouti. Réessayez dans un instant.", "Your review wasn't sent. Try again in a moment."); }
+  finally { b.disabled = false; }
+};
+$("avisRetirer").onclick = async (e) => {
+  const b = e.currentTarget; b.disabled = true;
+  try { await KS.appeler("avis_retirer"); await chargerAvis(); $("avisEtat").textContent = t("Votre avis est retiré.", "Your review is removed."); }
+  catch { $("avisEtat").textContent = t("Le retrait n'a pas abouti. Réessayez dans un instant.", "Your review wasn't removed. Try again in a moment."); }
+  finally { b.disabled = false; }
+};
+
+async function charger() {
+  vue("chargement");
+  try {
+    const [c, p] = await Promise.all([KS.appeler("etat"), KS.profil()]);
+    remplir(c, p); vue("tableau"); chargerAvis();
+    return c;
+  } catch {
+    if (!KS.connecte) { vue("invite"); return null; }
+    vue("invite"); $("invite").hidden = true;
+    dire(t("Le serveur ne répond pas. Rechargez la page dans un instant.", "The server isn't responding. Reload the page in a moment."));
+    return null;
+  }
+}
+
+async function ouvrir(bouton, action) {
+  bouton.disabled = true; dire("");
+  try {
+    const { url } = await KS.appeler(action);
+    if (!/^https:\/\/|^http:\/\/127\.0\.0\.1:/.test(url)) throw new Error("adresse");
+    location.href = url;
+  } catch {
+    dire(KS.connecte ? t("La page de paiement ne répond pas. Réessayez dans un instant.", "The payment page isn't responding. Try again in a moment.") : t("Reconnectez-vous pour continuer.", "Sign in again to continue."));
+    if (!KS.connecte) deconnecte();
+  } finally { bouton.disabled = false; }
+}
+
+$("connexion").onclick = async (e) => { e.currentTarget.disabled = true; if (!(await KS.connecter("compte"))) { e.currentTarget.disabled = false; dire(t("Les comptes ouvrent bientôt.", "Accounts open soon.")); } };
+$("abonner").onclick = (e) => ouvrir(e.currentTarget, "payer");
+$("gerer").onclick = (e) => ouvrir(e.currentTarget, "gerer");
+$("quitter").onclick = () => { KS.quitter(); deconnecte(); };
+$("supprimer").onclick = () => { $("supprimerAbonnement").hidden = !(compte?.abonne && !compte.resilie); $("fenetreSupprimer").showModal(); };
+$("garder").onclick = () => $("fenetreSupprimer").close();
+$("fenetreSupprimer").addEventListener("click", (e) => { if (e.target === $("fenetreSupprimer")) $("fenetreSupprimer").close(); });
+$("confirmerSuppression").onclick = async (e) => {
+  const b = e.currentTarget; b.disabled = true;
+  try {
+    await KS.appeler("supprimer", { confirmation: true });
+    $("fenetreSupprimer").close(); KS.quitter(); compte = null;
+    KS.menu($("menuCompte"), { compte: null });
+    vue("invite");
+    dire(t("Votre compte est supprimé. Vous pouvez aussi supprimer Kueline.exe de votre PC.", "Your account is deleted. You can also uninstall Kueline from your PC."));
+  } catch {
+    $("fenetreSupprimer").close();
+    dire(KS.connecte ? t("La suppression n'a pas abouti. Réessayez dans un instant.", "The deletion didn't complete. Try again in a moment.") : t("Reconnectez-vous pour supprimer votre compte.", "Sign in again to delete your account."));
+    if (!KS.connecte) deconnecte();
+  } finally { b.disabled = false; }
+};
+
+(async () => {
+  const q = new URLSearchParams(location.search);
+  if (location.search) history.replaceState(null, "", location.pathname);
+  if (!C.url) { vue("invite"); return dire(t("Les comptes ouvrent bientôt.", "Accounts open soon.")); }
+  const demande = q.get("telecharger");
+  if (demande) sessionStorage.setItem(DEMANDE, demande === "exe" ? "exe" : "windows");
+  else if (!KS.connecte) sessionStorage.removeItem(DEMANDE);
+  if (demande) {
+    $("suiteInvite").hidden = false;
+    $("titreInvite").textContent = t("Créez votre compte pour télécharger Kueline", "Create your account to download Kueline");
+    $("texteInvite").textContent = t("Connectez-vous avec Google : c'est gratuit, et le téléchargement commence juste après. Utilisez ensuite ce même compte dans l'application.", "Sign in with Google: it's free, and your download starts right after. Then use the same account in the app.");
+  }
+  if (!KS.connecte) return vue("invite");
+  let c = await charger();
+  if (c) lancerTelechargement(c);
+  if (q.get("paiement") === "annule") dire(t("Paiement annulé : rien n'a été débité.", "Payment cancelled: you were not charged."));
+  if (q.get("paiement") === "ok") {
+    dire(t("Paiement reçu. J'active votre abonnement…", "Payment received. Activating your subscription…"));
+    for (let i = 0; i < 15 && c && !c.abonne; i++) {
+      await new Promise((f) => setTimeout(f, 2000));
+      try { c = await KS.appeler("etat"); remplir(c, await KS.profil()); } catch { /* on réessaie */ }
+    }
+    dire(c?.abonne ? t("Votre abonnement est actif. Vous pouvez revenir à Kueline.", "Your subscription is active. You can go back to Kueline.") : t("L'activation prend plus de temps que prévu. Rechargez la page dans quelques minutes.", "Activation is taking longer than expected. Reload the page in a few minutes."));
+  }
+})();

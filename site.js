@@ -1,0 +1,70 @@
+// Téléchargement, connexion Google (Supabase, PKCE), état du compte et abonnement. Aucun secret ici.
+"use strict";
+const $ = (id) => document.getElementById(id);
+const KS = window.KS, C = KS.C, t = KS.t;
+let compte = null;
+function dire(texte) { $("message").textContent = texte; $("message").hidden = !texte; }
+const heures = (s) => KS.duree(s);
+
+// ---------- prix et heures : réglés par deployer.ps1 (config.js) ----------
+if (C.prix > 0) for (const e of document.querySelectorAll(".tarif"))
+  e.textContent = KS.prix(C.prix);
+if (C.heures > 0) for (const e of document.querySelectorAll(".heures")) e.textContent = heures(C.heures * 3600).replace(" ", "\u00a0");
+
+// ---------- offres envisagées après la bêta : un clic compté, rien n'est vendu ----------
+for (const b of document.querySelectorAll(".vote")) b.onclick = () => {
+  const compte = KS.noter("offre_" + b.dataset.offre);
+  for (const x of document.querySelectorAll(".vote")) x.disabled = true;
+  $("merciOffre").textContent = compte ? t("Merci, votre choix est noté, sans votre nom.", "Thank you, your choice is recorded, without your name.")
+    : t("Vos visites ne sont pas comptées sur ce navigateur : votre choix n'a pas été noté. Écrivez-le plutôt au support.", "Your visits are not counted in this browser, so your choice was not recorded. Write it to support instead.");
+};
+
+// ---------- compte : un menu dans l'en-tête, le détail sur compte.html ----------
+async function afficher(c) {
+  compte = c;
+  $("compteHaut").hidden = !C.url || !!c;
+  $("abonnerPrix").textContent = c?.abonne ? t("Gérer l'abonnement", "Manage subscription") : t("S'abonner", "Subscribe");
+  KS.menu($("menuCompte"), { compte: c, profil: c && await KS.profil(), surQuitter: () => { afficher(null); dire(""); } });
+}
+async function ouvrir(bouton, action) {
+  bouton.disabled = true; dire("");
+  try {
+    const { url } = await KS.appeler(action);
+    if (!/^https:\/\/|^http:\/\/127\.0\.0\.1:/.test(url)) throw new Error("adresse");
+    location.href = url;
+  } catch {
+    dire(KS.connecte ? t("La page de paiement ne répond pas. Réessayez dans un instant.", "The payment page isn't responding. Try again in a moment.") : t("Reconnectez-vous pour continuer.", "Sign in again to continue."));
+    if (!KS.connecte) afficher(null);
+  } finally { bouton.disabled = false; }
+}
+// l'écran du compte montre les conditions à côté du bouton Google
+$("compteHaut").onclick = () => { location.href = "compte.html"; };
+// depuis le prix : connexion d'abord si besoin, puis paiement
+$("abonnerPrix").onclick = (e) => {
+  if (compte) return ouvrir(e.currentTarget, compte.abonne ? "gerer" : "payer");
+  if (!C.url) return dire(t("Les comptes ouvrent bientôt.", "Accounts open soon."));
+  KS.connecter("payer");
+};
+
+(async () => {
+  // « Se connecter » reste caché tant qu'on ne sait pas si la personne est connectée
+  const q = new URLSearchParams(location.search);
+  // retour de Stripe vers l'ancienne adresse : la page du compte affiche le résultat
+  if (q.get("paiement")) return location.replace("compte.html?paiement=" + encodeURIComponent(q.get("paiement")));
+  if (location.search) history.replaceState(null, "", location.pathname + location.hash); // le code de connexion ne reste pas dans l'adresse
+  const reussie = await KS.terminer(q); if (reussie && q.get("code")) KS.noter("connecte");
+  const apres = sessionStorage.getItem("apres"); sessionStorage.removeItem("apres");
+  const dossier = !KS.EN && sessionStorage.getItem("langue") === "en" ? "en/" : ""; sessionStorage.removeItem("langue"); // Google renvoie à la racine
+  if (!reussie && dossier) return location.replace("en/?echec=1");
+  if (!reussie || q.get("echec")) dire(t("La connexion n'a pas abouti. Réessayez.", "Sign-in didn't complete. Try again."));
+  if (apres === "admin" && KS.connecte) return location.replace("admin.html"); // connexion demandée par l'espace administrateur
+  if (apres === "compte" && KS.connecte) return location.replace(dossier + "compte.html");
+  if (!KS.connecte) return afficher(null);
+  // connecté : le menu s'affiche tout de suite avec le profil gardé, l'état du compte suit
+  const p = await KS.profil();
+  if (p) KS.menu($("menuCompte"), { compte: { email: p.email, admin: false }, profil: p, surQuitter: () => { afficher(null); dire(""); } });
+  let c = null;
+  try { c = await KS.appeler("etat"); } catch { if (KS.connecte) dire(t("Le serveur ne répond pas. Rechargez la page dans un instant.", "The server isn't responding. Reload the page in a moment.")); }
+  if (c || !KS.connecte) await afficher(c);
+  if (c && apres === "payer" && !c.abonne) return ouvrir($("abonnerPrix"), "payer");
+})();
