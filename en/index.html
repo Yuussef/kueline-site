@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kueline, the assistant that tells you what to answer in meetings</title>
+<meta name="description" content="Kueline listens to your Teams, Meet or Zoom meeting on your computer and writes the answer to the question you were asked. Meetings in English or French. 20-minute free trial.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' https://*.googleusercontent.com; media-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://kueline.com/en/">
+<link rel="alternate" hreflang="fr" href="https://kueline.com/">
+<link rel="alternate" hreflang="en" href="https://kueline.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://kueline.com/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kueline: they ask, your answer appears on screen">
+<meta property="og:description" content="The assistant that tells you what to answer in meetings: sales, product, marketing, tech, project management.">
+<meta property="og:image" content="https://kueline.com/partage.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../logo.svg?v=91b7a757">
+<link rel="stylesheet" href="../style.css?v=86effce7">
+<link rel="stylesheet" href="../accueil.css?v=a8da0f50">
+<link rel="stylesheet" href="../demo.css?v=62a152e9">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://kueline.com/#kueline", "name": "Kueline", "url": "https://kueline.com/", "logo": "https://kueline.com/logo.svg"}, {"@type": "WebSite", "@id": "https://kueline.com/#site", "name": "Kueline", "url": "https://kueline.com/", "inLanguage": ["fr", "en"], "publisher": {"@id": "https://kueline.com/#kueline"}}, {"@type": "SoftwareApplication", "name": "Kueline", "url": "https://kueline.com/en/", "description": "Kueline listens to your Teams, Meet or Zoom meeting on your computer and writes the answer to the question you were asked. Meetings in English or French. 20-minute free trial.", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows 10, Windows 11", "inLanguage": ["fr", "en"], "image": "https://kueline.com/partage.png", "publisher": {"@id": "https://kueline.com/#kueline"}, "offers": [{"@type": "Offer", "name": "Essential", "price": "9.90", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Pro", "price": "19.90", "priceCurrency": "EUR"}]}]}</script>
+</head>
+<body>
+<a class="sauter" href="#contenu">Skip to content</a>
+<header class="haut">
+  <div class="large barre">
+    <a class="marque" href="./"><img src="../logo.svg?v=91b7a757" alt="" width="30" height="30">Kueline</a>
+    <nav aria-label="Sections">
+      <a href="#exemples">Demo</a>
+      <a href="#fonctions">Features</a>
+      <a href="confidentialite.html">Privacy</a>
+      <a href="#installer">Install</a>
+      <a href="#prix" class="payant">Price</a>
+      <a href="questions.html">Questions</a>
+    </nav>
+    <div class="actions">
+      <a class="langue" href="../" hreflang="fr" lang="fr">Français</a>
+      <button id="compteHaut" type="button" class="lien" hidden>Sign in</button>
+      <div id="menuCompte" class="hote-menu"></div>
+      <a class="bouton principal petit telecharger" href="#telecharger">Download</a>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+  <div class="ciel">
+  <section class="ouverture">
+    <div class="promesse">
+      <h1><span>Stuck for words?</span> <span>Kueline gives you the answer.</span></h1>
+    </div>
+    <div class="agir">
+      <p class="chapeau">Your AI assistant listens to your Teams, Meet and Zoom meetings and suggests answers that fit your job, in real time.</p>
+      <div class="boutons">
+        <a class="bouton principal telecharger" href="#telecharger"><svg class="windows" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3.1l5.9-.8v5.3H1zM7.7 2.2L15 1.2v6.4H7.7zM1 8.4h5.9v5.3L1 12.9zM7.7 8.4H15v6.4l-7.3-1z"/></svg>Download for Windows</a>
+        <a class="bouton telecharger-mac" href="#mac" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10"/></svg>Download for Mac</a>
+        <a class="bouton voir-demo" href="#exemples"><svg class="plein" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg>See the demo</a>
+      </div>
+      <ul class="faits">
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M6.8 10.2l2.2 2.2 4.2-4.6"/></svg><span class="credit-court">Free trial</span></li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M6.8 10.2l2.2 2.2 4.2-4.6"/></svg>No credit card</li>
+      </ul>
+      <p id="message" role="status" hidden></p>
+    </div>
+  </section>
+
+  <section class="large essai" id="exemples" aria-labelledby="titreExemples">
+    <div class="essai-tete">
+      <h2 id="titreExemples">Pick your job, Kueline answers</h2>
+      <div class="metiers" role="group" aria-label="Choose a job" hidden>
+        <button type="button" data-metier="vente" aria-pressed="true">Sales</button>
+        <button type="button" data-metier="dev" aria-pressed="false">Developer</button>
+        <button type="button" data-metier="projet" aria-pressed="false">Project manager</button>
+        <button type="button" data-metier="produit" aria-pressed="false">Product manager</button>
+        <button type="button" data-metier="marketing" aria-pressed="false">Marketing</button>
+      </div>
+    </div>
+    <div class="simulation" data-etape="fini">
+      <div class="k-barre">
+        <svg class="k-logo" viewBox="23.6 19.1 53.7 61.8" aria-hidden="true"><path d="M24.5 28.5a8.5 8.5 0 0 1 17 0v43a8.5 8.5 0 0 1-17 0z"/><path class="haut" d="M47 36.2A28.5 15.2 0 0 1 75.5 21A14 14 0 0 0 70.81 34.1A12 12 0 1 1 47 36.2z"/><path class="bas" d="M47 63.8A28.5 15.2 0 0 0 75.5 79A14 14 0 0 1 70.81 65.9A12 12 0 1 0 47 63.8z"/></svg>
+        <span class="k-onde" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="k-statut">Listening…</span>
+        <button type="button" class="k-repondre" hidden>Answer <kbd aria-hidden="true">F9</kbd></button>
+        <a class="k-icone" href="#telephone" title="Answers on your phone" aria-label="Answers on your phone: see how"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.5" y="1.5" width="7" height="13" rx="1.6"/><path d="M7.3 12.3h1.4"/></svg></a>
+      </div>
+      <div class="k-corps">
+        <div class="k-eux">
+          <p class="k-voix">Them</p>
+          <p class="k-question">Your offer is 30% more expensive than your competitor's. Why should we choose you?</p>
+          <p class="k-detection" aria-hidden="true"><i></i><b>Question detected</b> <span>Writing the answer…</span></p>
+          <div class="k-reponse">
+            <p class="k-dire">Let's compare the total cost over twelve months, including integration, training and support. That's where our offer stands apart.</p>
+            <ol>
+              <li>Ask what the competing quote really includes.</li>
+              <li>Put a figure on what they would still have to pay for: setup, training, support.</li>
+              <li>Come back to price once both offers cover the same scope.</li>
+            </ol>
+          </div>
+          <div class="k-suites" role="group" aria-label="Rework the answer" hidden>
+            <button type="button" data-suite="details" aria-pressed="false">More detail</button>
+            <button type="button" data-suite="expert" aria-pressed="false">Expert</button>
+            <button type="button" data-suite="exemple" aria-pressed="false">Concrete example</button>
+            <button type="button" data-suite="code" aria-pressed="false" hidden>Code example</button>
+            <button type="button" data-suite="simple" aria-pressed="false">Simpler</button>
+          </div>
+        </div>
+        <div class="k-moi" aria-hidden="true">
+          <p class="k-voix">Me</p>
+          <p>Speak: what to say next will appear here.</p>
+        </div>
+      </div>
+    </div>
+    <div class="essai-pied">
+      <div class="essai-commandes" hidden>
+        <button type="button" class="autre"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>Another question</button>
+        <button type="button" class="rejouer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 6A5.3 5.3 0 1 1 2.7 8.8M3 2.5V6h3.5"/></svg><span>Replay</span></button>
+      </div>
+      <p class="note">Interactive simulation: these answers were written in advance.</p>
+    </div>
+    <p class="discret" id="annonceDemo" role="status"></p>
+  </section>
+  </div>
+
+  <section class="large compatible" aria-labelledby="titreCompatible">
+    <h2 id="titreCompatible">Works with</h2>
+    <ul>
+      <li><img src="../logo-teams.svg?v=48f72746" width="30" height="28" alt="">Microsoft Teams</li>
+      <li><img src="../logo-meet.svg?v=04d93103" width="34" height="28" alt="">Google Meet</li>
+      <li><img src="../logo-zoom.svg?v=8f4e7b39" width="30" height="30" alt="">Zoom</li>
+      <li><img src="../logo-slack.svg?v=84a8d359" width="28" height="28" alt="">Slack</li>
+    </ul>
+  </section>
+
+  <section class="telephone-bande" id="telephone" aria-labelledby="titreTelephone">
+    <div class="large">
+      <div class="tel-texte">
+        <h2 id="titreTelephone">Your answer, right where you look.</h2>
+        <p>Scan a QR code and get Kueline's answers straight on your phone. Keep your meeting full screen on your computer.</p>
+        <ol>
+          <li>Open Kueline and click the phone icon.</li>
+          <li>Scan the QR code. There is nothing to install on the phone.</li>
+          <li>Read your answers, in large type.</li>
+        </ol>
+        <p class="note">The phone and the PC must be on the same Wi‑Fi, one that you trust: answers go from one to the other without leaving that network.</p>
+      </div>
+      <figure class="duo" role="img" aria-label="On the computer, a client asks a question in a meeting. On the phone in front of it, the question and the answer to say.">
+        <div class="portable" aria-hidden="true">
+          <div class="portable-ecran"><img src="../pub.webp?v=db9e113f" width="1280" height="720" loading="lazy" alt=""><p><b>Claire</b>If I retry the payment, how do I avoid a double charge?</p></div>
+          <div class="portable-base"></div>
+        </div>
+        <div class="telephone" aria-hidden="true">
+          <p class="etat"><i></i>Listening…</p>
+          <p class="tel-question">If I retry the payment, how do I avoid a double charge?</p>
+          <p class="tel-dire">Each payment has a unique reference. Retried with the same one, it is only charged once.</p>
+          <p class="tel-suite">1. Create the reference before the first call.</p>
+          <p class="tel-suite">2. Reuse it on every attempt.</p>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="large fonctions" id="fonctions" aria-labelledby="titreFonctions">
+    <h2 id="titreFonctions">Made for a real conversation</h2>
+    <div class="fonction">
+      <div>
+        <h3>One answer for them, one for you</h3>
+        <p>Kueline also listens to your microphone. When you start a topic, it prepares the rest of your explanation in a second column, without erasing the answer for the others.</p>
+      </div>
+      <div class="vue"><img src="moi.webp?v=3ec69de0" width="1590" height="990" loading="lazy" alt="Two columns: the other people's question on the left, folded, and on the right what to say next about Kafka."></div>
+    </div>
+    <ul class="petits deux">
+      <li><h3>It follows the thread</h3><p>After a question about the budget, “and next quarter?” is still about the budget.</p></li>
+      <li><h3>Did it mishear?</h3><p>Type the correct question. The new answer starts right away.</p></li>
+    </ul>
+  </section>
+
+  <section class="large confidentialite" id="confidentialite" aria-labelledby="titreConf">
+    <h2 id="titreConf">The audio never leaves your PC</h2>
+    <p class="intro">No bot joins the call. Only the text needed for the answer leaves your PC.</p>
+    <ol class="trajet">
+      <li class="chez-vous">
+        <svg viewBox="0 0 120 72" aria-hidden="true"><rect x="22" y="6" width="76" height="50" rx="6"/><path d="M12 64h96"/><path class="vif" d="M35 31v0M42 25v12M49 19v24M56 27v8"/><path d="M68 25h18M68 31h18M68 37h11"/></svg>
+        <h3>Your computer</h3>
+        <p class="garde">Audio is transcribed here</p>
+        <p>It is neither sent nor recorded. The full transcript is erased when you close Kueline.</p>
+      </li>
+      <li data-lien="text only">
+        <svg viewBox="0 0 120 72" aria-hidden="true"><rect x="28" y="10" width="64" height="22" rx="6"/><rect x="28" y="40" width="64" height="22" rx="6"/><path class="vif" d="M39 21v0M39 51v0"/><path d="M50 21h30M50 51h30"/></svg>
+        <h3>Kueline server</h3>
+        <p class="garde">Doesn't keep your sentences</p>
+        <p>It receives the last few sentences, the question and the context you wrote, just long enough to pass them to the AI.</p>
+      </li>
+      <li data-lien="text only">
+        <svg viewBox="0 0 120 72" aria-hidden="true"><path d="M26 12h68a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6H56L42 63V52H26a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z"/><path class="vif" d="M34 27h38"/><path d="M34 38h50"/></svg>
+        <h3>The AI (Groq, United States)</h3>
+        <p class="garde">Writes the answer</p>
+        <p>It receives this text, never the audio. Groq applies its own retention rules. <a href="confidentialite.html">All the details</a></p>
+      </li>
+    </ol>
+    <p class="note">Kueline also transcribes other people: tell the participants. And if your company forbids sending meeting text to an outside service, don't use Kueline in that meeting.</p>
+  </section>
+
+  <section class="large installer" id="installer" aria-labelledby="titreInstaller">
+    <h2 id="titreInstaller">Installed in three steps</h2>
+    <ol class="marches">
+      <li>
+        <svg viewBox="0 0 160 96" aria-hidden="true"><rect x="20" y="14" width="120" height="68" rx="10"/><circle cx="80" cy="36" r="9"/><path class="fond" d="M46 56h68a8 8 0 0 1 0 16H46a8 8 0 0 1 0-16z"/><path class="vif" d="M70 64h20"/></svg>
+        <h3>Create your account</h3><p>The download starts right after.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 160 96" aria-hidden="true"><rect x="20" y="14" width="120" height="68" rx="10"/><path d="M20 30h120M30 22h0M37 22h0"/><path class="fond" d="M38 57h84"/><path class="vif epais" d="M38 57h52"/><path d="M38 44h34"/></svg>
+        <h3>Install Kueline</h3><p><span class="store-seul">Open “Kueline Installer.exe”, then click “Install”.</span><span class="sans-store">Open KuelineSetup.exe and follow the wizard.</span></p>
+      </li>
+      <li>
+        <svg viewBox="0 0 160 96" aria-hidden="true"><rect x="16" y="14" width="128" height="26" rx="13"/><circle class="point" cx="34" cy="27" r="4"/><path d="M46 27h30"/><path class="vif" d="M112 27v0M118 23v8M124 20v14M130 25v4"/><rect x="16" y="48" width="128" height="34" rx="10"/><path d="M30 60h84M30 70h56"/></svg>
+        <h3>Start your first meeting</h3><p>Sign in to Kueline with the same account, then open Teams, Meet or Zoom as usual.</p>
+      </li>
+    </ol>
+    <div class="boutons"><a class="bouton principal telecharger" href="#telecharger"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10"/></svg>Download for Windows</a></div>
+    <p class="note besoin"><span class="systemes">Windows 10 or 11</span>. <span class="store-seul">About 100 MB</span><span class="sans-store">About 60 MB</span> to install, then 410 MB on first launch for transcription, more with an NVIDIA graphics card.</p>
+    <p class="note signature sans-store">Kueline doesn't have a Windows signature yet. If “Windows protected your PC” appears, click “More info”, then “Run anyway”.</p>
+    <details class="store-seul"><summary>Prefer the classic installer?</summary><p>It always has the latest version, but no Windows signature yet. If “Windows protected your PC” appears, click “More info”, then “Run anyway”. <a class="lien-exe" href="#telecharger" hidden>Download KuelineSetup.exe</a></p></details>
+  </section>
+
+  <section class="large prix payant" id="prix" aria-labelledby="titrePrix">
+    <h2 id="titrePrix">Two plans, the same quality</h2>
+    <div class="rythme" role="group" aria-label="Billing">
+      <button type="button" data-rythme="mois" aria-pressed="true">Monthly</button><button type="button" data-rythme="an" aria-pressed="false">Yearly <span>2 months free</span></button>
+    </div>
+    <div class="offres">
+      <div class="offre">
+        <h3>Trial</h3>
+        <p class="montant">Free</p>
+        <p class="sous-prix">No credit card</p>
+        <ul><li><b>20 minutes</b> of meetings</li><li>All features</li><li>The clock stops when you pause</li></ul>
+        <a class="bouton telecharger" href="#telecharger">Download</a>
+      </div>
+      <div class="offre forte">
+        <h3>Essential</h3>
+        <p class="montant au-mois"><span class="tarif">€9.90</span> <span>per month</span></p>
+        <p class="montant a-lan"><span class="tarif">€99</span> <span>per year</span></p>
+        <p class="sous-prix au-mois">Cancel anytime</p>
+        <p class="sous-prix a-lan">One payment, €8.25 per month</p>
+        <ul><li><b>10&nbsp;h of meetings</b> per month</li><li><b>2,000&nbsp;AI answers</b> per month</li><li>For a few meetings a week</li><li>Same AI quality in both plans</li></ul>
+        <button type="button" class="principal choisir" data-offre="essentiel">Choose Essential</button>
+      </div>
+      <div class="offre">
+        <h3>Pro</h3>
+        <p class="montant au-mois"><span class="tarif">€19.90</span> <span>per month</span></p>
+        <p class="montant a-lan"><span class="tarif">€199</span> <span>per year</span></p>
+        <p class="sous-prix au-mois">Cancel anytime</p>
+        <p class="sous-prix a-lan">One payment, €16.58 per month</p>
+        <ul><li><b>30&nbsp;h of meetings</b> per month</li><li><b>6,000&nbsp;AI answers</b> per month</li><li>For regular use</li><li>Same AI quality in both plans</li></ul>
+        <button type="button" class="choisir" data-offre="pro">Choose Pro</button>
+      </div>
+    </div>
+    <p class="accord">By continuing, you accept the <a href="conditions.html">terms of use</a>. You pay on Creem's secure page.</p>
+    <details class="regles plus">
+      <summary>More details</summary>
+      <ul>
+        <li>Hours and answers renew every month, even when you pay yearly. They are not carried over.</li>
+        <li>Use stops at the first limit reached. You are never charged extra.</li>
+        <li>Pauses don't use any hours.</li>
+        <li>Each answer or follow-up shown counts as one AI answer. A technical error uses nothing.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="large mac" id="mac" aria-labelledby="titreMac" hidden>
+    <h2 id="titreMac">Install on Mac</h2>
+    <p>For Macs with Apple silicon (M1 or later) running macOS 14.4 or later. Nothing else to install.</p>
+    <ol class="etapes-mac">
+      <li><b>Download Kueline</b> and open <code>Kueline.dmg</code>. In the window that opens, drag Kueline onto the Applications folder.</li>
+      <li><b>First launch.</b> macOS says it can't verify the app, because it isn't signed by Apple yet. Click “OK”, open System Settings &gt; Privacy &amp; Security, then “Open Anyway” at the bottom of the page. Confirm.</li>
+      <li><b>Allow the microphone</b> when Kueline asks: this is how it hears what you say.</li>
+      <li><b>Allow system audio</b> when Kueline asks: this is how it hears the meeting (Teams, Meet, Zoom), without changing your sound.</li>
+    </ol>
+    <p class="note">Kueline can't hear the meeting? Open System Settings &gt; Privacy &amp; Security &gt; “Screen &amp; System Audio Recording”, turn on Kueline, then restart it.</p>
+    <details class="ancien-mac"><summary>Older Macs (macOS 12 or 13)</summary>
+      <p>macOS 12 and 13 can't pass the meeting audio to an app. Install BlackHole once, a free virtual audio cable:</p>
+      <ol class="etapes-mac">
+        <li><b>Install BlackHole 2ch</b> from <a href="https://existential.audio/blackhole/" rel="noopener">existential.audio/blackhole</a>, or with Homebrew: <code>brew install blackhole-2ch</code>.</li>
+        <li><b>Create a multi-output device.</b> Open “Audio MIDI Setup” (Applications &gt; Utilities). Click “+”, then “Create Multi-Output Device”. Tick your headphones or speakers first, then BlackHole 2ch.</li>
+        <li><b>Select it in Teams</b> (or Meet, Zoom) as the speaker, or as your Mac's output in System Settings &gt; Sound.</li>
+      </ol>
+      <p class="note">You can't change the volume of a multi-output device from the menu bar: change it in Teams.</p>
+    </details>
+  </section>
+
+  <section class="final" id="telecharger" aria-labelledby="titreFinal">
+    <div class="large">
+      <h2 id="titreFinal">Ready for your next meeting?</h2>
+      <p class="payant">20-minute free trial, no credit card. Then from €9.90 per month.</p>
+      <div class="boutons centre">
+        <a class="bouton clair telecharger" id="lienExe" href="#telecharger"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10"/></svg>For Windows</a>
+        <a class="bouton clair telecharger-mac" href="#mac" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10"/></svg>For Mac</a>
+      </div>
+      <p class="note"><span class="systemes">Windows 10 or 11</span>, <span class="store-seul">about 100 MB</span><span class="sans-store">about 60 MB</span>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="large pied">
+  <a class="marque" href="./"><img src="../logo.svg?v=91b7a757" alt="" width="24" height="24">Kueline</a>
+  <nav aria-label="Information"><a href="tarifs.html">Pricing</a><a href="questions.html">Questions</a><a href="conditions.html">Terms of use</a><a href="usages.html">Acceptable use</a><a href="remboursement.html">Refunds</a><a href="confidentialite.html">Privacy</a><a href="mentions.html">Legal notice</a><a class="contact" hidden></a></nav>
+</footer>
+<script src="../config.js?v=9c4c95d5"></script>
+<script src="../contact.js?v=a98da886"></script>
+<script src="../mesure.js?v=6dbfb38a"></script>
+<script src="../session.js?v=47e65665"></script>
+<script src="../telecharger.js?v=43b5e321"></script>
+<script src="../site.js?v=e56a6985"></script>
+<script src="../demo-en.js?v=2efcbaf3"></script>
+<script src="../demo.js?v=c1a19ec9"></script>
+<script src="../accueil.js?v=e5a3a0e5"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+/* La simulation de l'accueil : la fenêtre de Kueline, couleurs et mesures reprises de page.html. */
+.essai { padding-bottom: clamp(48px, 5vw, 80px); scroll-margin-top: 84px; }
+.essai-tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; margin-bottom: 18px; }
+.essai h2 { font-size: clamp(22px, 2vw, 27px); line-height: 1.2; letter-spacing: -.02em; }
+.metiers { display: flex; flex-wrap: wrap; gap: 4px; }
+.metiers button { min-height: 40px; padding: 0 16px; font-size: 15px; background: none; }
+.metiers button:hover { background: rgb(255 255 255 / .5); }
+.metiers button[aria-pressed=true] { background: var(--sapin); color: #fff; }
+
+.simulation { --texte: #102f26; --doux: #455d53; --bord: #102f2626; --voile: #102f260d; color: var(--texte); border-radius: 26px; box-shadow: 0 28px 48px -36px rgb(90 45 20 / .55); font-size: 15px; line-height: 1.5; }
+.simulation p { max-width: none; }
+.k-barre { display: flex; align-items: center; gap: 10px; height: 62px; padding: 0 12px 0 24px; border-radius: 26px 26px 0 0; background: #1a352d; color: #fff; }
+.k-logo { width: 21px; height: 24px; flex: none; margin-right: 4px; stroke-width: 1.8; stroke-linejoin: round; fill: currentColor; stroke: currentColor; } .k-logo .haut { fill: #cfe8d3; stroke: #cfe8d3; } .k-logo .bas { fill: #f5b48c; stroke: #f5b48c; }
+.k-statut { display: flex; align-items: center; gap: 10px; white-space: nowrap; margin-right: auto; }
+/* à l'écoute : l'onde ; pendant que l'IA réfléchit : un point, comme dans l'app */
+.k-statut::before { content: ""; display: none; width: 9px; height: 9px; border-radius: 50%; background: #fff; animation: k-pouls .9s infinite; }
+[data-etape=prepare] .k-statut::before { display: block; } [data-etape=prepare] .k-onde { display: none; }
+@keyframes k-pouls { 50% { opacity: .3; } }
+.k-onde { display: flex; align-items: center; gap: 3px; height: 18px; }
+.k-onde i { width: 3px; height: 100%; border-radius: 2px; background: #9cd8ac; scale: 1 .45; }
+[data-etape=ecoute] .k-onde i { animation: k-onde .8s ease-in-out infinite alternate; }
+.k-onde i:nth-child(2) { animation-delay: -.3s !important; } .k-onde i:nth-child(3) { animation-delay: -.62s !important; } .k-onde i:nth-child(4) { animation-delay: -.15s !important; } .k-onde i:nth-child(5) { animation-delay: -.48s !important; }
+@keyframes k-onde { to { scale: 1 .95; } }
+.k-repondre, .k-repondre:hover { min-height: 42px; padding: 0 12px 0 18px; font-size: 15px; background: #fff; color: var(--texte); } .k-repondre:hover { background: #e8f1e7; }
+.k-repondre kbd { font: 12px "Cascadia Mono", Consolas, monospace; padding: 2px 6px; border-radius: 6px; background: #102f261a; }
+.k-icone { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: #cfe0d5; } .k-icone:hover { background: #ffffff1a; color: #fff; }
+.k-icone svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+.k-corps { display: grid; grid-template-columns: minmax(0, 1fr) 232px; border: 1px solid var(--bord); border-top: 0; border-radius: 0 0 26px 26px; overflow: hidden; background: #fffefa; }
+.k-eux { display: flex; flex-direction: column; min-height: 400px; padding: 20px 26px 20px; }
+.k-voix { display: flex; align-items: center; gap: 8px; font-weight: 600; } .k-voix::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #2f6d52; }
+.k-moi { padding: 20px 22px; background: #102f2608; border-left: 1px solid var(--bord); color: var(--doux); } .k-moi .k-voix { color: var(--texte); margin-bottom: 6px; } .k-moi .k-voix::before { background: #a94f1d; }
+.k-question { min-height: 1.5em; margin-top: 4px; font-size: 16px; } .k-question:not(:empty)::before { content: "« "; } .k-question:not(:empty)::after { content: " »"; }
+:lang(en) .k-question:not(:empty)::before { content: "“"; } :lang(en) .k-question:not(:empty)::after { content: "”"; }
+.k-detection { display: none; align-items: center; gap: 8px; margin-top: 14px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--bord); background: var(--voile); color: var(--doux); }
+.k-detection b { color: #2f6d52; } .k-detection i { width: 8px; height: 8px; border-radius: 50%; background: #2f6d52; }
+[data-etape=prepare] .k-detection { display: flex; }
+.k-reponse { flex: 1; margin-top: 14px; }
+[data-etape=ecoute] .k-reponse, [data-etape=prepare] .k-reponse, [data-etape=ecoute] .k-suites, [data-etape=prepare] .k-suites { visibility: hidden; }
+[data-etape=prepare] .k-reponse { display: none; } [data-etape=prepare] .k-suites { margin-top: auto; }
+.k-dire { font: 400 clamp(20px, 1.8vw, 24px)/1.36 Georgia, "Times New Roman", serif; letter-spacing: -.01em; padding: 12px 20px 16px; border-radius: 16px; background: #e8f1e7; text-wrap: pretty; }
+.k-dire::before { content: "Suggestion de Kueline"; display: block; margin-bottom: 4px; font: 600 13px/1.4 var(--texte-police, "Segoe UI", system-ui, sans-serif); letter-spacing: 0; color: var(--doux); } :lang(en) .k-dire::before { content: "Kueline suggests"; }
+.k-reponse > p:not(.k-dire) { margin-top: 14px; max-width: 74ch !important; font-size: 16px; }
+.k-reponse ol { list-style: none; counter-reset: k; margin: 14px 0 0; padding: 0; font-size: 16px; } .k-reponse li { counter-increment: k; position: relative; padding: 4px 0 4px 26px; } .k-reponse li::before { content: counter(k); position: absolute; left: 0; color: var(--doux); font-weight: 600; }
+.k-reponse li, .k-reponse > p, .k-reponse pre { transition: opacity .22s, translate .22s; } .k-reponse .attend { opacity: 0; translate: 0 5px; }
+.k-reponse pre { margin: 14px 0 0; padding: 14px 16px; border-radius: 10px; background: var(--voile); overflow: auto; font: 14px/1.55 "Cascadia Mono", Consolas, ui-monospace, monospace; } .k-reponse code { font: inherit; }
+.k-suites { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 18px; }
+.k-suites button { min-height: 38px; padding: 0 15px; font-size: 14.5px; font-weight: 400; background: none; border: 1px solid var(--bord); color: var(--texte); } .k-suites button:hover { background: var(--voile); }
+.k-suites button[aria-pressed=true] { background: var(--texte); color: #fff; }
+
+.essai-pied { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin-top: 16px; }
+.essai-pied .note { color: #22342a; }
+.essai-commandes { display: flex; flex-wrap: wrap; gap: 8px; }
+.essai-commandes button { min-height: 44px; padding: 0 18px; font-size: 15px; background: rgb(255 255 255 / .72); } .essai-commandes button:hover { background: #fff; }
+.essai-commandes svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 960px) { .k-corps { grid-template-columns: minmax(0, 1fr); } .k-moi { display: none; } }
+@media (max-width: 640px) {
+  .metiers { flex-wrap: nowrap; overflow-x: auto; margin-inline: -20px; padding: 4px 20px; scrollbar-width: none; } .metiers button { flex: none; min-height: 44px; }
+  .k-barre { padding-left: 18px; gap: 8px; } .k-repondre { display: none; } .k-statut { margin-right: auto; }
+  .k-eux { min-height: 500px; padding: 18px 18px 18px; } .k-suites button { min-height: 44px; } .k-reponse pre { font-size: 12.5px; }
+  .essai-commandes { width: 100%; } .essai-commandes button { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .k-onde i, .k-statut::before { animation: none !important; } }
